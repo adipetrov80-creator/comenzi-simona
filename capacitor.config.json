@@ -1,0 +1,8 @@
+{
+  "appId": "ro.cofetariasimona.comenzi",
+  "appName": "Comenzi Simona",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#3D2B1F"
+  }
+}

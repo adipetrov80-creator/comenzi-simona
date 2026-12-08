@@ -1,0 +1,13 @@
+{
+  "name": "comenzi-simona",
+  "version": "1.6.2",
+  "description": "Organizator Comenzi Torturi - Cofetaria Simona (v11 cu <queries> AndroidManifest, fb://search si deschidere directa in aplicatia Facebook)",
+  "private": true,
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
