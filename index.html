@@ -1,0 +1,3772 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#3D2B1F">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Comenzi - Cofetăria Simona</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+:root {
+  --bg: #FFF9F5;
+  --surface: #FFFFFF;
+  --choco: #3D2B1F;
+  --choco-soft: #5C4332;
+  --pink: #F8C8DC;
+  --pink-light: #FDF2F6;
+  --accent: #B54D79;
+  --accent-dark: #93395F;
+  --text: #2A1E17;
+  --muted: #7A675D;
+  --border: #EFE2DA;
+  --green: #2E7D32;
+  --green-bg: #E8F5E9;
+  --amber: #C77700;
+  --amber-bg: #FFF3E0;
+  --blue: #1565C0;
+  --blue-bg: #E3F2FD;
+  --red: #C62828;
+  --red-bg: #FFEBEE;
+  --radius: 16px;
+  --shadow: 0 3px 12px rgba(61, 43, 31, 0.07);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+html, body {
+  min-height: 100%;
+  height: auto;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  overscroll-behavior-y: none;
+}
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.app-header {
+  background: var(--choco);
+  color: #FFF9F5;
+  padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.14);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--pink);
+  color: var(--choco);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.brand h1 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.brand p {
+  font-size: 11px;
+  color: var(--pink);
+  opacity: 0.92;
+}
+.header-btn {
+  background: rgba(255,255,255,0.14);
+  color: #FFF9F5;
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 20px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.header-btn:active { background: rgba(255,255,255,0.25); }
+
+/* Main Content */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 14px 14px calc(132px + env(safe-area-inset-bottom));
+}
+.view { display: none; }
+.view.active { display: block; animation: fadeIn 0.18s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Stats strip */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 8px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.stat-val {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--choco);
+}
+.stat-val.accent { color: var(--accent); }
+.stat-lbl {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* Calendar Card */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.cal-title {
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: capitalize;
+  color: var(--choco);
+}
+.cal-nav {
+  display: flex;
+  gap: 6px;
+}
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--choco);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-btn:active { background: var(--pink); }
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.cal-day {
+  min-height: 46px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.15s;
+}
+.cal-day.empty { pointer-events: none; }
+.cal-day.today {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--pink-light);
+}
+.cal-day.selected {
+  background: var(--choco);
+  color: #FFF9F5;
+  border-color: var(--choco);
+}
+.cal-day.selected .day-badge {
+  background: var(--pink);
+  color: var(--choco);
+}
+.day-dots {
+  display: flex;
+  gap: 2px;
+  margin-top: 2px;
+  align-items: center;
+}
+.day-badge {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 0 5px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  line-height: 15px;
+}
+.day-badge.done-only {
+  background: var(--green);
+}
+
+/* Day orders section */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 2px 10px;
+}
+.section-head h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--choco);
+}
+.btn-small {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-small:active { background: var(--accent-dark); }
+
+/* Order Card */
+.order-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent);
+  border-radius: 14px;
+  padding: 13px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+}
+.order-card.status-gata { border-left-color: var(--blue); }
+.order-card.status-livrat { border-left-color: var(--green); opacity: 0.86; }
+
+.order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.client-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--choco);
+}
+.order-date-pill {
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--pink-light);
+  color: var(--accent-dark);
+  padding: 3px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.cake-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--choco-soft);
+  margin-bottom: 4px;
+}
+.order-meta {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 4px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.order-notes {
+  font-size: 12.5px;
+  background: var(--bg);
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: 7px 9px;
+  margin: 7px 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.money-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12.5px;
+  margin: 7px 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+.money-row span strong { color: var(--choco); }
+.money-rest { color: var(--accent-dark); font-weight: 700; }
+.money-paid { color: var(--green); font-weight: 700; }
+
+.order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.act-btn {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--choco);
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.act-btn:active { transform: scale(0.97); }
+.act-status { border: none; }
+.act-status.preg { background: var(--amber-bg); color: var(--amber); }
+.act-status.gata { background: var(--blue-bg); color: var(--blue); }
+.act-status.livrat { background: var(--green-bg); color: var(--green); }
+.act-wa { background: #E8F8EE; color: #1B7E3C; border-color: #C7EBD4; }
+.act-call { background: #EEF4FF; color: #1E5BB8; border-color: #D2E2FF; }
+.act-fb { background: #ECE8FF; color: #5B2EFF; border-color: #D5CAFF; }
+.fb-inline-link { color: #5B2EFF; font-weight: 700; text-decoration: underline; word-break: break-all; }
+.fb-hint { font-size: 11.5px; margin-top: 5px; padding: 6px 9px; border-radius: 8px; display: none; line-height: 1.35; }
+.fb-hint.ok { display: block; background: #E8F5E9; color: #2E7D32; }
+.fb-hint.warn { display: block; background: #FFF3E0; color: #A65E00; }
+.fb-hint.info { display: block; background: #ECE8FF; color: #5B2EFF; }
+.autocomplete-wrap { position: relative; }
+.client-input-row { display: flex; gap: 8px; align-items: stretch; }
+.client-input-row input { flex: 1; min-width: 0; }
+.fb-search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 12px;
+  border-radius: 11px;
+  background: #1877F2;
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border: none;
+  cursor: pointer;
+}
+.fb-search-btn:active { background: #145DBF; transform: scale(0.98); }
+.fb-search-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.autocomplete-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  background: var(--surface);
+  border: 1.5px solid var(--accent);
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(61, 43, 31, 0.16);
+  z-index: 120;
+  max-height: 190px;
+  overflow-y: auto;
+  display: none;
+}
+.autocomplete-list.open { display: block; }
+.autocomplete-item {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  padding: 9px 12px;
+  cursor: pointer;
+  display: block;
+}
+.autocomplete-item:last-child { border-bottom: none; }
+.autocomplete-item:active { background: var(--pink-light); }
+.ac-name { font-size: 14px; font-weight: 700; color: var(--choco); }
+.ac-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.act-del { background: var(--red-bg); color: var(--red); border-color: #FFCDD2; margin-left: auto; }
+
+.empty-state {
+  text-align: center;
+  padding: 28px 16px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+.empty-state p { margin-bottom: 12px; font-size: 14px; }
+
+/* Filters & Search */
+.search-box {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  font-size: 15px;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.search-box:focus { outline: none; border-color: var(--accent); }
+.filter-pills {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+}
+.pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--choco);
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pill.active {
+  background: var(--choco);
+  color: #FFF9F5;
+  border-color: var(--choco);
+}
+
+/* Modal / Form */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 16, 11, 0.55);
+  z-index: 100;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.modal-backdrop.open { display: flex; }
+.modal-sheet {
+  background: var(--bg);
+  width: 100%;
+  max-width: 640px;
+  max-height: 92vh;
+  border-radius: 22px 22px 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideUp 0.2s ease;
+}
+@keyframes slideUp { from { transform: translateY(30px); opacity: 0.5; } to { transform: translateY(0); opacity: 1; } }
+.modal-head {
+  background: var(--surface);
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.modal-head h3 { font-size: 16px; font-weight: 800; color: var(--choco); }
+.close-x {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg);
+  font-size: 20px;
+  color: var(--choco);
+  cursor: pointer;
+}
+.modal-body {
+  padding: 14px 16px calc(36px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+}
+.form-group { margin-bottom: 12px; }
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.form-group label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--choco-soft);
+  margin-bottom: 4px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--text);
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+.chip {
+  padding: 6px 10px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--choco);
+  cursor: pointer;
+}
+.chip.selected {
+  background: var(--pink);
+  border-color: var(--accent);
+  color: var(--choco);
+}
+.btn-primary {
+  width: 100%;
+  background: var(--choco);
+  color: #FFF9F5;
+  border: none;
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 6px;
+}
+.btn-primary:active { background: var(--choco-soft); }
+.btn-outline {
+  width: 100%;
+  background: var(--surface);
+  color: var(--choco);
+  border: 1.5px solid var(--choco);
+  border-radius: 14px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.btn-danger {
+  width: 100%;
+  background: var(--red-bg);
+  color: var(--red);
+  border: 1px solid #FFCDD2;
+  border-radius: 14px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+/* Bottom Navigation Bar (Android style) */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: calc(64px + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 1fr 68px 1fr;
+  align-items: center;
+  z-index: 60;
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
+}
+.nav-item {
+  border: none;
+  background: none;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  height: 100%;
+}
+.nav-item.active { color: var(--accent); }
+.nav-item svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.fab-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.fab {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1;
+  box-shadow: 0 5px 14px rgba(181, 77, 121, 0.42);
+  cursor: pointer;
+  transform: translateY(-10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fab:active { transform: translateY(-8px) scale(0.95); }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: calc(80px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--choco);
+  color: #FFF9F5;
+  padding: 10px 18px;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+  z-index: 200;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.backup-area {
+  width: 100%;
+  min-height: 90px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-family: monospace;
+  font-size: 11px;
+  background: var(--bg);
+  margin-top: 8px;
+}
+.helper-text {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--pink);
+  cursor: pointer;
+}
+.sync-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #BDBDBD;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.sync-dot.online { background: #4CAF50; box-shadow: 0 0 6px rgba(76, 175, 80, 0.8); }
+.sync-dot.syncing { background: #FFB300; }
+.sync-dot.error { background: #EF5350; }
+.sync-status-box {
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  line-height: 1.4;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--choco-soft);
+}
+.sync-status-box.ok {
+  background: var(--green-bg);
+  border-color: #A5D6A7;
+  color: var(--green);
+}
+.sync-status-box.err {
+  background: var(--red-bg);
+  border-color: #FFCDD2;
+  color: var(--red);
+}
+.sync-status-box.warn {
+  background: var(--amber-bg);
+  border-color: #FFE0B2;
+  color: var(--amber);
+}
+.sync-btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.header-btn-a4 {
+  background: var(--pink);
+  color: var(--choco);
+  border: none;
+  border-radius: 20px;
+  padding: 7px 11px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.header-btn-a4:active { opacity: 0.85; }
+.header-btn-a4 svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.header-btn-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.header-btn-home svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 420px) {
+  .header-btn-home span { display: none; }
+  .header-btn-home { padding: 7px 9px; }
+}
+
+/* Print A4 Modal Controls */
+.preset-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.preset-pill {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--choco);
+  padding: 6px 11px;
+  border-radius: 18px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.preset-pill.active {
+  background: var(--choco);
+  color: #FFF9F5;
+  border-color: var(--choco);
+}
+.form-row-3 {
+  display: grid;
+  grid-template-columns: 1.15fr 0.7fr 1.15fr;
+  gap: 8px;
+}
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--choco);
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+.check-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+.print-summary-bar {
+  background: var(--pink-light);
+  border: 1px solid var(--pink);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--choco);
+  margin: 10px 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+}
+.print-preview-wrap {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  max-height: 210px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+.pv-item {
+  display: flex;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 12.5px;
+}
+.pv-item:last-child { border-bottom: none; }
+.pv-num {
+  min-width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--choco);
+  color: #FFF9F5;
+  font-weight: 800;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.pv-body { flex: 1; min-width: 0; }
+.pv-top { font-weight: 700; color: var(--choco); }
+.pv-sub { font-size: 11.5px; color: var(--muted); }
+
+/* Cake Shape & Tiers Preview (v7) */
+.cake-preview-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--pink-light);
+  border: 1.5px solid var(--pink);
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}
+.cake-preview-strip svg {
+  flex-shrink: 0;
+  display: block;
+}
+.cake-preview-meta {
+  font-size: 12.5px;
+  color: var(--choco);
+  line-height: 1.35;
+}
+.cake-preview-meta strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--accent);
+}
+.order-cake-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.order-cake-svg {
+  flex-shrink: 0;
+  background: var(--pink-light);
+  border: 1px solid var(--pink);
+  border-radius: 9px;
+  padding: 4px 6px;
+  text-align: center;
+}
+
+/* Dedicated A4 Print Sheet Area (hidden on screen, shown on print) */
+#print-sheet-area {
+  display: none;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  html, body {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 10.5pt !important;
+  }
+  .app-header,
+  main,
+  .bottom-nav,
+  .modal-backdrop,
+  .toast {
+    display: none !important;
+  }
+  #print-sheet-area {
+    display: block !important;
+    width: 100% !important;
+    color: #1A1A1A !important;
+  }
+  .a4-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid #222;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+  }
+  .a4-title {
+    font-size: 15pt;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+  }
+  .a4-period {
+    font-size: 10pt;
+    color: #333;
+    margin-top: 2px;
+  }
+  .a4-stats {
+    text-align: right;
+    font-size: 9.5pt;
+    line-height: 1.35;
+  }
+  .a4-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+    position: relative;
+  }
+  .a4-card {
+    border: 1.5px dashed #333;
+    border-radius: 4px;
+    padding: 7px 9px 5px 9px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .a4-body-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .a4-body-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .a4-svg-wrap {
+    flex-shrink: 0;
+    width: 68px;
+    text-align: center;
+    border: 1px solid #DDD;
+    border-radius: 5px;
+    padding: 3px 2px;
+    background: #FAFAFA;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .a4-svg-cap {
+    font-size: 7.2pt;
+    font-weight: 700;
+    color: #333;
+    margin-top: 1px;
+    line-height: 1.1;
+  }
+  .a4-cut-line {
+    margin-top: 7px;
+    padding-top: 3px;
+    border-top: 1.2px dashed #222;
+    text-align: center;
+    font-size: 8.5pt;
+    letter-spacing: 1px;
+    color: #222;
+    font-weight: 700;
+  }
+  .a4-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #CCC;
+    padding-bottom: 4px;
+    margin-bottom: 5px;
+    gap: 6px;
+  }
+  .a4-num-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .a4-num {
+    display: inline-block;
+    background: #222;
+    color: #FFF;
+    font-weight: 800;
+    font-size: 10pt;
+    padding: 1px 7px;
+    border-radius: 4px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .a4-tier-badge {
+    display: inline-block;
+    border: 1.4px solid #111;
+    background: #EEE;
+    color: #111;
+    font-weight: 800;
+    font-size: 8.2pt;
+    padding: 1px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .a4-check {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border: 1.4px solid #222;
+    border-radius: 2px;
+  }
+  .a4-date {
+    font-size: 9.5pt;
+    font-weight: 700;
+  }
+  .a4-client {
+    font-size: 10.5pt;
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+  .a4-line {
+    font-size: 9.2pt;
+    margin-bottom: 2px;
+    line-height: 1.3;
+  }
+  .a4-notes {
+    font-size: 8.8pt;
+    background: #F6F6F6;
+    border-left: 2.5px solid #444;
+    padding: 3px 6px;
+    margin-top: 4px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .a4-money {
+    margin-top: 4px;
+    padding-top: 3px;
+    border-top: 1px dotted #999;
+    font-size: 8.8pt;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+  }
+  .a4-footer {
+    margin-top: 10px;
+    font-size: 8pt;
+    color: #555;
+    text-align: right;
+    border-top: 1px solid #DDD;
+    padding-top: 4px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="brand" onclick="goHome()" style="cursor:pointer;" title="Mergi la pagina principală (Calendar)">
+    <div class="brand-icon">CS</div>
+    <div>
+      <h1>Cofetăria Simona</h1>
+      <div class="sync-pill" id="header-sync-pill" onclick="event.stopPropagation(); switchView('settings');" title="Deschide setările de sincronizare"><span class="sync-dot" id="header-sync-dot"></span><span id="header-sync-text">Local (fără sincronizare)</span></div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="header-btn header-btn-home" onclick="goHome()" title="Pagina principală (Calendar)" aria-label="Acasă">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>
+      <span>Acasă</span>
+    </button>
+    <button class="header-btn-a4" onclick="openPrintModal()" aria-label="Generează Fișă A4">
+      <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      <span>Fișă A4</span>
+    </button>
+    <button class="header-btn" onclick="goToday()">Azi</button>
+  </div>
+</header>
+
+<main>
+  <!-- VIEW 1: CALENDAR -->
+  <section id="view-calendar" class="view active">
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-val accent" id="stat-today">0</div>
+        <div class="stat-lbl">Azi</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="stat-week">0</div>
+        <div class="stat-lbl">Următ. 7 zile</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="stat-month-kg">0 kg</div>
+        <div class="stat-lbl">Luna aceasta</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="cal-header">
+        <button class="icon-btn" onclick="changeMonth(-1)" aria-label="Luna anterioară">&#8249;</button>
+        <div class="cal-title" id="cal-month-label">Luna An</div>
+        <button class="icon-btn" onclick="changeMonth(1)" aria-label="Luna următoare">&#8250;</button>
+      </div>
+      <div class="cal-weekdays">
+        <div>Lun</div><div>Mar</div><div>Mie</div><div>Joi</div><div>Vin</div><div>Sâm</div><div>Dum</div>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+
+    <div class="section-head">
+      <h2 id="selected-day-title">Comenzi</h2>
+      <button class="btn-small" onclick="openModal(null, selectedDate)">+ Adaugă în ziua asta</button>
+    </div>
+    <div id="day-orders-list"></div>
+  </section>
+
+  <!-- VIEW 2: ALL ORDERS -->
+  <section id="view-orders" class="view">
+    <input type="search" id="search-input" class="search-box" placeholder="Caută după client, Facebook/Messenger, telefon, tort..." oninput="renderOrdersList()">
+    <div class="filter-pills">
+      <button class="pill active" data-filter="upcoming" onclick="setFilter('upcoming', this)">Viitoare</button>
+      <button class="pill" data-filter="today" onclick="setFilter('today', this)">Azi</button>
+      <button class="pill" data-filter="pending" onclick="setFilter('pending', this)">În pregătire</button>
+      <button class="pill" data-filter="done" onclick="setFilter('done', this)">Finalizate</button>
+      <button class="pill" data-filter="all" onclick="setFilter('all', this)">Toate</button>
+    </div>
+    <div id="all-orders-list"></div>
+  </section>
+
+  <!-- VIEW 3: SYNC, BACKUP & SETTINGS -->
+  <section id="view-settings" class="view">
+    <div class="card">
+      <h2 style="font-size:16px;margin-bottom:8px;">Sincronizare Cloud (Telefoane &amp; PC)</h2>
+      <div id="sync-status-box" class="sync-status-box">
+        Neconectat. Introdu codul tău secret din Firebase și apasă „Conectează” pe toate dispozitivele.
+      </div>
+      <div class="form-group">
+        <label for="s-fb-url">Link Bază de Date Firebase</label>
+        <input type="url" id="s-fb-url" placeholder="https://comenzi-simona-default-rtdb.europe-west1.firebasedatabase.app">
+      </div>
+      <div class="form-group">
+        <label for="s-fb-code">Cod Secret (același ca în Firebase → Rules)</label>
+        <input type="text" id="s-fb-code" placeholder="Ex: SimonaTorturi2026" autocomplete="off">
+      </div>
+      <button type="button" class="btn-primary" onclick="connectCloudSync()">Conectează &amp; Sincronizează</button>
+      <div class="sync-btn-row">
+        <button type="button" class="btn-outline" style="margin-top:0;" onclick="manualCloudSync()">Sincronizează acum</button>
+        <button type="button" class="btn-danger" style="margin-top:0;" onclick="disconnectCloudSync()">Deconectează</button>
+      </div>
+      <p class="helper-text">Orice comandă nouă, modificare sau ștergere apare automat în 1–2 secunde pe toate dispozitivele conectate cu același cod secret. Funcționează și offline — modificările se trimit automat când revine internetul.</p>
+    </div>
+    <div class="card">
+      <h2 style="font-size:16px;margin-bottom:8px;">Rezumat Financiar (Luna Curentă)</h2>
+      <div class="stats-row" style="margin-bottom:0;">
+        <div class="stat-card">
+          <div class="stat-val" id="set-orders-count">0</div>
+          <div class="stat-lbl">Comenzi</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val accent" id="set-total-lei">0 Lei</div>
+          <div class="stat-lbl">Valoare totală</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="set-rest-lei">0 Lei</div>
+          <div class="stat-lbl">Rest de încasat</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:16px;margin-bottom:6px;">Salvare Backup &amp; Export</h2>
+      <p class="helper-text">Datele sunt salvate offline în telefon. Fă periodic un backup ca să nu pierzi comenzile dacă schimbi telefonul.</p>
+      <button class="btn-primary" onclick="openPrintModal()">Fișă Comenzi pe Coală A4 (Print / PDF)</button>
+      <button class="btn-outline" onclick="exportBackupJSON()">Descarcă Backup (.json)</button>
+      <button class="btn-outline" onclick="exportCSV()">Exportă Tabel Excel (.csv)</button>
+      <button class="btn-outline" onclick="copyBackupText()">Copiază Backup ca Text (pt. WhatsApp / Notițe)</button>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:16px;margin-bottom:6px;">Restaurare Backup</h2>
+      <p class="helper-text">Încarcă un fișier <code>.json</code> salvat anterior sau lipește textul de backup mai jos.</p>
+      <input type="file" id="import-file" accept=".json,application/json,text/plain" style="display:none" onchange="importBackupFile(event)">
+      <button class="btn-outline" onclick="document.getElementById('import-file').click()">Alege fișier Backup (.json)</button>
+      <textarea id="restore-text" class="backup-area" placeholder="Sau lipește aici textul de backup copiat anterior..."></textarea>
+      <button class="btn-primary" onclick="restoreFromText()">Restaurează din text</button>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:16px;margin-bottom:6px;">Date de test / Curățare</h2>
+      <button class="btn-outline" onclick="loadSampleData()">Adaugă 2 comenzi demonstrative</button>
+      <button class="btn-danger" onclick="clearAllOrders()">Șterge TOATE comenzile</button>
+    </div>
+  </section>
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+  <button class="nav-item active" id="nav-calendar" onclick="switchView('calendar')">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <span>Calendar</span>
+  </button>
+  <button class="nav-item" id="nav-orders" onclick="switchView('orders')">
+    <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+    <span>Comenzi</span>
+  </button>
+  <div class="fab-wrap">
+    <button class="fab" onclick="openModal(null, selectedDate)" aria-label="Adaugă comandă nouă">+</button>
+  </div>
+  <button class="nav-item" id="nav-settings" onclick="switchView('settings')">
+    <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    <span>Sync</span>
+  </button>
+</nav>
+
+<!-- ORDER MODAL -->
+<div class="modal-backdrop" id="order-modal" onclick="backdropClose(event)">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3 id="modal-title">Comandă Nouă</h3>
+      <button class="close-x" onclick="closeModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="order-form" onsubmit="saveOrder(event)">
+        <input type="hidden" id="f-id">
+
+        <div class="form-group autocomplete-wrap">
+          <label for="f-client">Nume Client *</label>
+          <div class="client-input-row">
+            <input type="text" id="f-client" placeholder="Ex: Maria Popescu" autocomplete="off" required oninput="onClientNameInput()" onfocus="onClientNameInput()">
+            <a id="fb-search-btn" class="fb-search-btn" href="#" target="_blank" rel="noopener noreferrer" onclick="return handleFbSearchClick(event)" title="Caută persoana pe Facebook">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span>Caută FB</span>
+            </a>
+          </div>
+          <div id="client-ac-list" class="autocomplete-list"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="f-facebook">Link / Nume Facebook sau Messenger</label>
+          <input type="text" id="f-facebook" placeholder="Ex: facebook.com/nume, m.me/nume, @nume sau Nume Client" oninput="updateFbHint()">
+          <div id="fb-hint" class="fb-hint"></div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-phone">Telefon</label>
+            <input type="tel" id="f-phone" placeholder="07xx xxx xxx">
+          </div>
+          <div class="form-group">
+            <label for="f-status">Status</label>
+            <select id="f-status">
+              <option value="preg">În pregătire</option>
+              <option value="gata">Gata de ridicare</option>
+              <option value="livrat">Livrat / Finalizat</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-date">Data ridicării *</label>
+            <input type="date" id="f-date" required>
+          </div>
+          <div class="form-group">
+            <label for="f-time">Ora ridicării</label>
+            <input type="time" id="f-time" value="12:00">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-type">Tip Tort *</label>
+            <select id="f-type" onchange="autoEstimatePrice()">
+              <option value="Duo Mousse">Duo Mousse (2 creme)</option>
+              <option value="Trio Mousse">Trio Mousse (3 creme, +10 Lei/kg)</option>
+              <option value="Tort Personalizat">Tort Personalizat</option>
+              <option value="Tort Diplomat & Fructe">Tort Diplomat &amp; Fructe</option>
+              <option value="Tort Nuntă / Botez">Tort Nuntă / Botez</option>
+              <option value="Platou Prăjituri / Altele">Platou Prăjituri / Altele</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="f-weight">Greutate (kg)</label>
+            <input type="number" id="f-weight" step="0.5" min="0.5" value="2" oninput="autoEstimatePrice(); updateCakePreview();">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-shape">Formă Tort</label>
+            <select id="f-shape" onchange="onShapeChange()">
+              <option value="rotund">Rotund</option>
+              <option value="patrat">Pătrat</option>
+              <option value="dreptunghiular">Dreptunghiular</option>
+              <option value="inima">Inimă</option>
+              <option value="cifra">Cifră (număr)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="f-tiers">Nr. Etaje</label>
+            <select id="f-tiers" onchange="updateCakePreview()">
+              <option value="1">1 etaj</option>
+              <option value="2">2 etaje</option>
+              <option value="3">3 etaje</option>
+              <option value="4">4 etaje</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" id="f-shape-digit-wrap" style="display:none;">
+          <label for="f-shape-digit">Ce cifră / număr? (opțional — ex: 1, 5, 18, 30)</label>
+          <input type="text" id="f-shape-digit" maxlength="6" placeholder="Ex: 18 (sau lasă gol ca să apară simplu „Cifră”)" oninput="updateCakePreview()">
+        </div>
+
+        <div class="cake-preview-strip" id="cake-preview-strip">
+          <div id="f-cake-svg"></div>
+          <div class="cake-preview-meta" id="f-cake-meta"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Arome / Creme (apasă ca să adaugi rapid)</label>
+          <div class="chip-grid" id="cream-chips"></div>
+          <input type="text" id="f-creams" style="margin-top:8px;" placeholder="Ex: Ciocolată Neagră, Fistic, Zmeură">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-price">Preț Total (Lei)</label>
+            <input type="number" id="f-price" min="0" step="1" placeholder="Ex: 240">
+          </div>
+          <div class="form-group">
+            <label for="f-advance">Avans achitat (Lei)</label>
+            <input type="number" id="f-advance" min="0" step="1" value="0">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="f-notes">Decor / Mesaj pe tort / Detalii</label>
+          <textarea id="f-notes" rows="3" placeholder="Ex: La mulți ani Andrei! Print comestibil, decor albastru cu auriu..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Salvează Comanda</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- PRINT A4 MODAL -->
+<div class="modal-backdrop" id="print-modal" onclick="printBackdropClose(event)">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3>Fișă Comenzi pe Coală A4</h3>
+      <button class="close-x" onclick="closePrintModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Alege rapid perioada:</label>
+        <div class="preset-pills" id="print-presets">
+          <button type="button" class="preset-pill" data-preset="1" onclick="applyPrintPreset('1', this)">1 zi</button>
+          <button type="button" class="preset-pill" data-preset="3" onclick="applyPrintPreset('3', this)">3 zile</button>
+          <button type="button" class="preset-pill active" data-preset="7" onclick="applyPrintPreset('7', this)">7 zile</button>
+          <button type="button" class="preset-pill" data-preset="week" onclick="applyPrintPreset('week', this)">Săpt. (Lun–Dum)</button>
+          <button type="button" class="preset-pill" data-preset="14" onclick="applyPrintPreset('14', this)">14 zile</button>
+        </div>
+      </div>
+
+      <div class="form-row-3">
+        <div class="form-group">
+          <label for="p-start">De la data</label>
+          <input type="date" id="p-start" onchange="onPrintStartOrDaysChange()">
+        </div>
+        <div class="form-group">
+          <label for="p-days">Nr. zile</label>
+          <input type="number" id="p-days" min="1" max="60" value="7" oninput="onPrintStartOrDaysChange()">
+        </div>
+        <div class="form-group">
+          <label for="p-end">Până la</label>
+          <input type="date" id="p-end" onchange="onPrintEndChange()">
+        </div>
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" id="p-only-active" checked onchange="refreshPrintPreview()">
+        <span>Doar comenzi active (ascunde cele deja livrate)</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="p-split-tiers" checked onchange="refreshPrintPreview()">
+        <span>Câte o etichetă separată pentru fiecare etaj (ex: 2 etaje = 2 etichete)</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="p-show-money" onchange="refreshPrintPreview()">
+        <span>Afișează preț, avans și rest pe foaia imprimată (ascuns implicit)</span>
+      </label>
+
+      <div class="print-summary-bar" id="p-summary">0 comenzi selectate</div>
+      <div class="print-preview-wrap" id="p-preview-box"></div>
+
+      <button type="button" class="btn-primary" onclick="executePrintA4()">Printează / Salvează PDF A4</button>
+      <button type="button" class="btn-outline" onclick="downloadDirectPdfA4()">Descarcă PDF A4 direct (PC / Browser)</button>
+      <p class="helper-text">Comenzile sunt sortate după dată și oră și numerotate automat (#1, #2, #3...) cu căsuță de bifat în laborator. Pe telefon, în fereastra de printare poți alege imprimanta sau „Salvare ca PDF”.</p>
+    </div>
+  </div>
+</div>
+
+<div id="print-sheet-area" aria-hidden="true"></div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const STORAGE_KEY = 'cofetaria_simona_comenzi_v1';
+const MONTHS_RO = ['Ianuarie','Februarie','Martie','Aprilie','Mai','Iunie','Iulie','August','Septembrie','Octombrie','Noiembrie','Decembrie'];
+const DAYS_RO = ['Duminică','Luni','Marți','Miercuri','Joi','Vineri','Sâmbătă'];
+const CREAMS = ['Ciocolată Neagră','Ciocolată Albă','Fructe de Pădure','Caramel Sărat','Fistic','Vanilie','Zmeură','Mango-Maracuja','Căpșuni','Oreo'];
+
+let orders = loadOrders();
+let todayStr = toISODate(new Date());
+let selectedDate = todayStr;
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+let currentFilter = 'upcoming';
+
+function toISODate(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function formatDateRO(iso) {
+  if (!iso) return '';
+  const [y, m, d] = iso.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  return `${DAYS_RO[dt.getDay()]}, ${d} ${MONTHS_RO[m - 1]}`;
+}
+
+function formatShortDate(iso) {
+  if (!iso) return '';
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${String(d).padStart(2,'0')}.${String(m).padStart(2,'0')}.${y}`;
+}
+
+function loadOrders() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function persistOrders() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+/* Navigation & Android Back / External App Bridge */
+let currentViewName = 'calendar';
+
+function openExternalHref(e, el, appHint, searchQuery) {
+  const url = el && el.getAttribute ? el.getAttribute('href') : '';
+  if (!url || url === '#') return false;
+  if (window.AndroidNav && typeof window.AndroidNav.openExternal === 'function') {
+    if (e) e.preventDefault();
+    try {
+      if (searchQuery && typeof window.AndroidNav.openMessengerSearch === 'function') {
+        window.AndroidNav.openMessengerSearch(searchQuery, url);
+        return false;
+      }
+      if (searchQuery && typeof window.AndroidNav.openFacebookSearch === 'function') {
+        window.AndroidNav.openFacebookSearch(searchQuery, url);
+        return false;
+      }
+      if (appHint && typeof window.AndroidNav.openExternalApp === 'function') {
+        window.AndroidNav.openExternalApp(url, appHint);
+      } else {
+        window.AndroidNav.openExternal(url);
+      }
+    } catch (err) {
+      window.AndroidNav.openExternal(url);
+    }
+    return false;
+  }
+  return true;
+}
+
+window.handleAndroidBack = function() {
+  const printModal = document.getElementById('print-modal');
+  if (printModal && printModal.classList.contains('open')) {
+    closePrintModal();
+    return 'handled';
+  }
+  const orderModal = document.getElementById('order-modal');
+  if (orderModal && orderModal.classList.contains('open')) {
+    closeModal();
+    return 'handled';
+  }
+  if (currentViewName !== 'calendar') {
+    switchView('calendar');
+    return 'handled';
+  }
+  return 'exit';
+};
+
+function switchView(name) {
+  currentViewName = name;
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  const navBtn = document.getElementById('nav-' + name);
+  if (navBtn) navBtn.classList.add('active');
+  if (name === 'calendar') renderCalendarView();
+  if (name === 'orders') renderOrdersList();
+  if (name === 'settings') renderSettingsStats();
+  window.scrollTo(0, 0);
+}
+
+// Browser / PWA / WebView Back-button fallback (when not using Capacitor native OnBackPressedCallback)
+(function initHistoryBackGuard() {
+  if (window.AndroidNav) return;
+  try {
+    history.replaceState({ guard: true }, '');
+    history.pushState({ app: true }, '');
+    window.addEventListener('popstate', function() {
+      const res = window.handleAndroidBack();
+      if (res === 'handled') {
+        history.pushState({ app: true }, '');
+      }
+    });
+  } catch (err) {}
+})();
+
+function goHome() {
+  const pm = document.getElementById('print-modal');
+  if (pm && pm.classList.contains('open')) closePrintModal();
+  const om = document.getElementById('order-modal');
+  if (om && om.classList.contains('open')) closeModal();
+  switchView('calendar');
+}
+
+function goToday() {
+  const now = new Date();
+  todayStr = toISODate(now);
+  selectedDate = todayStr;
+  calYear = now.getFullYear();
+  calMonth = now.getMonth();
+  switchView('calendar');
+  showToast('Afișare ziua de azi');
+}
+
+/* Calendar */
+function changeMonth(delta) {
+  calMonth += delta;
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  renderCalendar();
+}
+
+function selectDay(iso) {
+  selectedDate = iso;
+  renderCalendar();
+  renderSelectedDayOrders();
+}
+
+function renderCalendarView() {
+  renderTopStats();
+  renderCalendar();
+  renderSelectedDayOrders();
+}
+
+function renderTopStats() {
+  const now = new Date();
+  todayStr = toISODate(now);
+  const in7 = new Date(now);
+  in7.setDate(in7.getDate() + 7);
+  const in7Str = toISODate(in7);
+  const ymPrefix = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+
+  let cToday = 0, cWeek = 0, kgMonth = 0;
+  orders.forEach(o => {
+    if (o.date === todayStr && o.status !== 'livrat') cToday++;
+    if (o.date >= todayStr && o.date <= in7Str && o.status !== 'livrat') cWeek++;
+    if (o.date && o.date.startsWith(ymPrefix)) kgMonth += parseFloat(o.weight) || 0;
+  });
+
+  document.getElementById('stat-today').textContent = cToday;
+  document.getElementById('stat-week').textContent = cWeek;
+  document.getElementById('stat-month-kg').textContent = (Math.round(kgMonth * 10) / 10) + ' kg';
+}
+
+function renderCalendar() {
+  document.getElementById('cal-month-label').textContent = `${MONTHS_RO[calMonth]} ${calYear}`;
+  const grid = document.getElementById('cal-grid');
+  grid.innerHTML = '';
+
+  const firstDay = new Date(calYear, calMonth, 1);
+  let startOffset = firstDay.getDay() - 1; // Monday = 0
+  if (startOffset < 0) startOffset = 6;
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+  // Group orders by date
+  const map = {};
+  orders.forEach(o => {
+    if (!map[o.date]) map[o.date] = { total: 0, active: 0 };
+    map[o.date].total++;
+    if (o.status !== 'livrat') map[o.date].active++;
+  });
+
+  for (let i = 0; i < startOffset; i++) {
+    const empty = document.createElement('div');
+    empty.className = 'cal-day empty';
+    grid.appendChild(empty);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const iso = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cal-day';
+    if (iso === todayStr) btn.classList.add('today');
+    if (iso === selectedDate) btn.classList.add('selected');
+
+    let badgeHtml = '';
+    if (map[iso]) {
+      const cls = map[iso].active === 0 ? 'day-badge done-only' : 'day-badge';
+      badgeHtml = `<div class="day-dots"><span class="${cls}">${map[iso].total}</span></div>`;
+    }
+    btn.innerHTML = `<span>${d}</span>${badgeHtml}`;
+    btn.onclick = () => selectDay(iso);
+    grid.appendChild(btn);
+  }
+}
+
+function renderSelectedDayOrders() {
+  document.getElementById('selected-day-title').textContent = formatDateRO(selectedDate);
+  const box = document.getElementById('day-orders-list');
+  const dayList = orders
+    .filter(o => o.date === selectedDate)
+    .sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+
+  if (!dayList.length) {
+    box.innerHTML = `
+      <div class="empty-state">
+        <p>Nu există comenzi înregistrate pentru ${formatShortDate(selectedDate)}.</p>
+        <button class="btn-small" onclick="openModal(null, '${selectedDate}')">+ Adaugă o comandă</button>
+      </div>`;
+    return;
+  }
+  box.innerHTML = dayList.map(o => buildOrderCard(o, false)).join('');
+}
+
+/* All Orders View */
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  renderOrdersList();
+}
+
+function renderOrdersList() {
+  const q = (document.getElementById('search-input').value || '').toLowerCase().trim();
+  let list = orders.slice();
+
+  if (currentFilter === 'upcoming') {
+    list = list.filter(o => o.date >= todayStr && o.status !== 'livrat');
+  } else if (currentFilter === 'today') {
+    list = list.filter(o => o.date === todayStr);
+  } else if (currentFilter === 'pending') {
+    list = list.filter(o => o.status !== 'livrat');
+  } else if (currentFilter === 'done') {
+    list = list.filter(o => o.status === 'livrat');
+  }
+
+  if (q) {
+    list = list.filter(o =>
+      (o.client || '').toLowerCase().includes(q) ||
+      (o.facebook || '').toLowerCase().includes(q) ||
+      (o.phone || '').toLowerCase().includes(q) ||
+      (o.type || '').toLowerCase().includes(q) ||
+      (o.creams || '').toLowerCase().includes(q) ||
+      (o.notes || '').toLowerCase().includes(q)
+    );
+  }
+
+  list.sort((a, b) => (a.date + ' ' + (a.time || '')).localeCompare(b.date + ' ' + (b.time || '')));
+  const box = document.getElementById('all-orders-list');
+  if (!list.length) {
+    box.innerHTML = `<div class="empty-state"><p>Nu am găsit nicio comandă pentru filtrul selectat.</p></div>`;
+    return;
+  }
+  box.innerHTML = list.map(o => buildOrderCard(o, true)).join('');
+}
+
+function esc(str) {
+  return String(str || '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+}
+
+function statusMeta(st) {
+  if (st === 'gata') return { label: 'Gata de ridicare', cls: 'gata' };
+  if (st === 'livrat') return { label: 'Livrat / Finalizat', cls: 'livrat' };
+  return { label: 'În pregătire', cls: 'preg' };
+}
+
+
+/* Cake Shape & Tiers Helpers (v8 — Pătrat real 1:1, Cifră, Etichete pe etaje) */
+const SHAPE_LABELS = {
+  rotund: 'Rotund',
+  patrat: 'Pătrat',
+  dreptunghiular: 'Dreptunghiular',
+  inima: 'Inimă',
+  cifra: 'Cifră'
+};
+
+function getCakeShapeLabel(shape, digit) {
+  const sh = shape || 'rotund';
+  if (sh === 'cifra') {
+    const d = (digit || '').trim();
+    return d ? ('Cifră „' + d + '”') : 'Cifră';
+  }
+  return SHAPE_LABELS[sh] || 'Rotund';
+}
+
+function getTiersText(tiers) {
+  const n = Math.max(1, Math.min(4, parseInt(tiers, 10) || 1));
+  return n === 1 ? '1 etaj' : (n + ' etaje');
+}
+
+function getTierRoleLabel(tierIdx, totalTiers) {
+  if (!tierIdx || totalTiers <= 1) return '';
+  if (tierIdx === 1) return `ETAJ 1/${totalTiers} (BAZĂ)`;
+  if (tierIdx === totalTiers) return `ETAJ ${tierIdx}/${totalTiers} (SUS)`;
+  if (totalTiers === 3 && tierIdx === 2) return `ETAJ 2/3 (MIJLOC)`;
+  return `ETAJ ${tierIdx}/${totalTiers}`;
+}
+
+function onShapeChange() {
+  const shapeEl = document.getElementById('f-shape');
+  const wrap = document.getElementById('f-shape-digit-wrap');
+  if (shapeEl && wrap) {
+    wrap.style.display = shapeEl.value === 'cifra' ? 'block' : 'none';
+  }
+  updateCakePreview();
+}
+
+function buildCakeSVG(shape, tiers, wPx, hPx, printMode, shapeDigit, activeTier) {
+  const sh = shape || 'rotund';
+  const n = Math.max(1, Math.min(4, parseInt(tiers, 10) || 1));
+  const act = parseInt(activeTier, 10) || 0; // 1 = baza (exterior), n = sus (interior), 0 = normal
+  const vw = 100, vh = 100, cx = 50, cy = 50;
+
+  const strokeBase = printMode ? '#222222' : '#93395F';
+  const strokeMuted = printMode ? '#888888' : '#C98CA3';
+  const fillNormal = printMode ? '#F4F4F4' : '#FCE8EE';
+  const fillAlt = printMode ? '#E4E4E4' : '#F6C6D6';
+  const fillActive = printMode ? '#C8C8C8' : '#D97B9F';
+  const fillMuted = '#FFFFFF';
+
+  function tierColors(idx1) {
+    if (act > 0) {
+      const isAct = idx1 === act;
+      return {
+        fill: isAct ? fillActive : fillMuted,
+        stroke: isAct ? '#111111' : strokeMuted,
+        sw: isAct ? 3.2 : 1.4,
+        dash: isAct ? '' : ' stroke-dasharray="3,2"'
+      };
+    }
+    return {
+      fill: (idx1 % 2 === 1) ? fillAlt : fillNormal,
+      stroke: strokeBase,
+      sw: 2.2,
+      dash: ''
+    };
+  }
+
+  let parts = '';
+
+  if (sh === 'cifra') {
+    const dTxt = (shapeDigit || '').trim();
+    const mainTxt = dTxt || 'CIFRĂ';
+    const fontSize = !dTxt ? 22 : (dTxt.length === 1 ? 46 : (dTxt.length === 2 ? 36 : (dTxt.length <= 4 ? 24 : 18)));
+    const st = printMode ? '#222222' : '#93395F';
+    const bg = printMode ? '#F4F4F4' : '#FCE8EE';
+    // Scalloped / decorated badge frame for number cake
+    parts += `<rect x="10" y="10" width="80" height="80" rx="16" fill="${bg}" stroke="${st}" stroke-width="2.4"/>`;
+    parts += `<rect x="15" y="15" width="70" height="70" rx="12" fill="none" stroke="${st}" stroke-width="1.2" stroke-dasharray="4,3"/>`;
+    parts += `<text x="50" y="${dTxt ? 54 : 57}" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="${fontSize}" fill="${printMode ? '#111111' : '#3D2B1F'}">${esc(mainTxt)}</text>`;
+    if (dTxt) {
+      parts += `<text x="50" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="11" letter-spacing="1" fill="${st}">CIFRĂ</text>`;
+    }
+    if (n > 1) {
+      parts += `<text x="50" y="27" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="10" fill="${st}">${act > 0 ? ('ETAJ ' + act + '/' + n) : (n + ' ETAJE')}</text>`;
+    }
+    return `<svg width="${wPx}" height="${hPx}" viewBox="0 0 ${vw} ${vh}" xmlns="http://www.w3.org/2000/svg">${parts}</svg>`;
+  }
+
+  if (sh === 'rotund') {
+    // True circles (1:1 aspect ratio) concentric from bottom (largest) to top (smallest)
+    const radii = n === 1 ? [36] : (n === 2 ? [39, 23] : (n === 3 ? [41, 28, 15] : [42, 32, 22, 12]));
+    for (let i = 0; i < n; i++) {
+      const c = tierColors(i + 1);
+      const r = radii[i];
+      parts += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c.fill}" stroke="${c.stroke}" stroke-width="${c.sw}"${c.dash}/>`;
+    }
+  } else if (sh === 'patrat') {
+    // True 1:1 SQUARE (equal width and height, sharp 90° corners!)
+    const sizes = n === 1 ? [68] : (n === 2 ? [74, 44] : (n === 3 ? [78, 54, 30] : [80, 62, 44, 24]));
+    for (let i = 0; i < n; i++) {
+      const c = tierColors(i + 1);
+      const s = sizes[i];
+      const x = cx - s / 2;
+      const y = cy - s / 2;
+      parts += `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="2" fill="${c.fill}" stroke="${c.stroke}" stroke-width="${c.sw}"${c.dash}/>`;
+    }
+  } else if (sh === 'dreptunghiular') {
+    // Clearly elongated 2:1 RECTANGLE (distinct from square!)
+    const dims = n === 1
+      ? [[86, 46]]
+      : (n === 2 ? [[88, 50], [56, 30]] : (n === 3 ? [[90, 54], [64, 38], [38, 22]] : [[90, 56], [70, 42], [50, 30], [30, 18]]));
+    for (let i = 0; i < n; i++) {
+      const c = tierColors(i + 1);
+      const [rw, rh] = dims[i];
+      const x = cx - rw / 2;
+      const y = cy - rh / 2;
+      parts += `<rect x="${x}" y="${y}" width="${rw}" height="${rh}" rx="2" fill="${c.fill}" stroke="${c.stroke}" stroke-width="${c.sw}"${c.dash}/>`;
+    }
+  } else {
+    // Inimă (concentric heart shapes)
+    const scales = n === 1 ? [1.0] : (n === 2 ? [1.06, 0.62] : (n === 3 ? [1.1, 0.74, 0.42] : [1.12, 0.84, 0.58, 0.34]));
+    for (let i = 0; i < n; i++) {
+      const c = tierColors(i + 1);
+      const sc = scales[i];
+      const d = `M 50 82 C 14 58, 12 22, 34 20 C 44 19, 48 27, 50 32 C 52 27, 56 19, 66 20 C 88 22, 86 58, 50 82 Z`;
+      parts += `<g transform="translate(50,52) scale(${sc}) translate(-50,-52)"><path d="${d}" fill="${c.fill}" stroke="${c.stroke}" stroke-width="${(c.sw / sc).toFixed(2)}"${c.dash}/></g>`;
+    }
+  }
+
+  return `<svg width="${wPx}" height="${hPx}" viewBox="0 0 ${vw} ${vh}" xmlns="http://www.w3.org/2000/svg">${parts}</svg>`;
+}
+
+function updateCakePreview() {
+  const shapeEl = document.getElementById('f-shape');
+  const tiersEl = document.getElementById('f-tiers');
+  const weightEl = document.getElementById('f-weight');
+  const digitEl = document.getElementById('f-shape-digit');
+  const svgEl = document.getElementById('f-cake-svg');
+  const metaEl = document.getElementById('f-cake-meta');
+  if (!shapeEl || !tiersEl || !svgEl || !metaEl) return;
+  const sh = shapeEl.value || 'rotund';
+  const tr = parseInt(tiersEl.value, 10) || 1;
+  const kg = parseFloat(weightEl ? weightEl.value : 0) || 0;
+  const dig = digitEl ? digitEl.value.trim() : '';
+  svgEl.innerHTML = buildCakeSVG(sh, tr, 56, 56, false, dig, 0);
+  const labelHint = tr > 1
+    ? `La print A4 generează automat ${tr} etichete (câte una per etaj)`
+    : 'Apare desenat și pe eticheta de print A4';
+  metaEl.innerHTML = `<strong>${esc(getCakeShapeLabel(sh, dig))} • ${getTiersText(tr)}${kg ? ' • ' + kg + ' kg' : ''}</strong>${labelHint}`;
+}
+
+function drawCakeOnCanvas(ctx, shape, tiers, x, y, boxW, boxH, shapeDigit, activeTier) {
+  const sh = shape || 'rotund';
+  const n = Math.max(1, Math.min(4, parseInt(tiers, 10) || 1));
+  const act = parseInt(activeTier, 10) || 0;
+
+  ctx.save();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#FAFAFA';
+  ctx.strokeStyle = '#CCCCCC';
+  ctx.lineWidth = 1.5;
+  ctx.fillRect(x, y, boxW, boxH);
+  ctx.strokeRect(x, y, boxW, boxH);
+
+  // Draw diagram inside a strict 1:1 square region so square stays 100% square and circle 100% round!
+  const drawArea = Math.min(boxW - 14, boxH - 28);
+  const cx = x + boxW / 2;
+  const cy = y + 8 + drawArea / 2;
+  const sFactor = drawArea / 100;
+
+  function tierStyle(idx1) {
+    if (act > 0) {
+      const isAct = idx1 === act;
+      return {
+        fill: isAct ? '#C8C8C8' : '#FFFFFF',
+        stroke: isAct ? '#111111' : '#888888',
+        lw: isAct ? 3.0 : 1.4,
+        dash: isAct ? [] : [4, 3]
+      };
+    }
+    return {
+      fill: (idx1 % 2 === 1) ? '#E4E4E4' : '#F4F4F4',
+      stroke: '#222222',
+      lw: 2.0,
+      dash: []
+    };
+  }
+
+  if (sh === 'cifra') {
+    const dTxt = (shapeDigit || '').trim();
+    const mainTxt = dTxt || 'CIFRĂ';
+    const bSize = 78 * sFactor;
+    const bx = cx - bSize / 2;
+    const by = cy - bSize / 2;
+    ctx.fillStyle = '#F4F4F4';
+    ctx.strokeStyle = '#222222';
+    ctx.lineWidth = 2.2;
+    ctx.fillRect(bx, by, bSize, bSize);
+    ctx.strokeRect(bx, by, bSize, bSize);
+
+    ctx.setLineDash([4, 3]);
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(bx + 5, by + 5, bSize - 10, bSize - 10);
+    ctx.setLineDash([]);
+
+    const fSz = !dTxt ? Math.round(18 * sFactor) : Math.round((dTxt.length === 1 ? 40 : (dTxt.length === 2 ? 32 : 20)) * sFactor);
+    ctx.fillStyle = '#111111';
+    ctx.font = `900 ${fSz}px Arial, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(mainTxt, cx, cy - (dTxt ? 5 * sFactor : 0));
+    if (dTxt) {
+      ctx.font = `bold ${Math.round(11 * sFactor)}px Arial, sans-serif`;
+      ctx.fillText('CIFRĂ', cx, cy + 24 * sFactor);
+    }
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+  } else if (sh === 'rotund') {
+    const radii = n === 1 ? [36] : (n === 2 ? [39, 23] : (n === 3 ? [41, 28, 15] : [42, 32, 22, 12]));
+    for (let i = 0; i < n; i++) {
+      const st = tierStyle(i + 1);
+      ctx.fillStyle = st.fill;
+      ctx.strokeStyle = st.stroke;
+      ctx.lineWidth = st.lw;
+      ctx.setLineDash(st.dash);
+      ctx.beginPath();
+      ctx.arc(cx, cy, radii[i] * sFactor, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+  } else if (sh === 'patrat') {
+    const sizes = n === 1 ? [68] : (n === 2 ? [74, 44] : (n === 3 ? [78, 54, 30] : [80, 62, 44, 24]));
+    for (let i = 0; i < n; i++) {
+      const st = tierStyle(i + 1);
+      const side = sizes[i] * sFactor;
+      ctx.fillStyle = st.fill;
+      ctx.strokeStyle = st.stroke;
+      ctx.lineWidth = st.lw;
+      ctx.setLineDash(st.dash);
+      ctx.fillRect(cx - side / 2, cy - side / 2, side, side);
+      ctx.strokeRect(cx - side / 2, cy - side / 2, side, side);
+    }
+    ctx.setLineDash([]);
+  } else if (sh === 'dreptunghiular') {
+    const dims = n === 1
+      ? [[88, 46]]
+      : (n === 2 ? [[90, 50], [56, 30]] : (n === 3 ? [[92, 54], [64, 38], [38, 22]] : [[92, 56], [70, 42], [50, 30], [30, 18]]));
+    for (let i = 0; i < n; i++) {
+      const st = tierStyle(i + 1);
+      const rw = dims[i][0] * sFactor;
+      const rh = dims[i][1] * sFactor;
+      ctx.fillStyle = st.fill;
+      ctx.strokeStyle = st.stroke;
+      ctx.lineWidth = st.lw;
+      ctx.setLineDash(st.dash);
+      ctx.fillRect(cx - rw / 2, cy - rh / 2, rw, rh);
+      ctx.strokeRect(cx - rw / 2, cy - rh / 2, rw, rh);
+    }
+    ctx.setLineDash([]);
+  } else {
+    const scales = n === 1 ? [1.0] : (n === 2 ? [1.06, 0.62] : (n === 3 ? [1.1, 0.74, 0.42] : [1.12, 0.84, 0.58, 0.34]));
+    for (let i = 0; i < n; i++) {
+      const st = tierStyle(i + 1);
+      const sc = scales[i] * sFactor;
+      ctx.save();
+      ctx.translate(cx, cy + 2 * sFactor);
+      ctx.scale(sc, sc);
+      ctx.translate(-50, -52);
+      ctx.fillStyle = st.fill;
+      ctx.strokeStyle = st.stroke;
+      ctx.lineWidth = st.lw / sc;
+      ctx.setLineDash(st.dash);
+      ctx.beginPath();
+      ctx.moveTo(50, 82);
+      ctx.bezierCurveTo(14, 58, 12, 22, 34, 20);
+      ctx.bezierCurveTo(44, 19, 48, 27, 50, 32);
+      ctx.bezierCurveTo(52, 27, 56, 19, 66, 20);
+      ctx.bezierCurveTo(88, 22, 86, 58, 50, 82);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.setLineDash([]);
+  }
+
+  // Caption under icon
+  ctx.fillStyle = '#222222';
+  ctx.font = 'bold 12px Arial, sans-serif';
+  const shortShape = sh === 'dreptunghiular' ? 'Dreptunghi' : getCakeShapeLabel(sh, shapeDigit);
+  const cap = act > 0 ? `${shortShape} • Et.${act}/${n}` : `${shortShape} • ${n}et.`;
+  ctx.textAlign = 'center';
+  ctx.fillText(cap, cx, y + boxH - 6);
+  ctx.textAlign = 'left';
+  ctx.restore();
+}
+
+function buildOrderCard(o, showDate) {
+  const st = statusMeta(o.status);
+  const price = parseFloat(o.price) || 0;
+  const adv = parseFloat(o.advance) || 0;
+  const rest = Math.max(0, price - adv);
+  const cleanPhone = (o.phone || '').replace(/[^0-9+]/g, '');
+  let waPhone = cleanPhone.replace(/^\+/, '');
+  if (waPhone.startsWith('07')) waPhone = '4' + waPhone;
+  const waText = encodeURIComponent(`Bună ziua, ${o.client}! Vă scriem de la Cofetăria Simona în legătură cu comanda de ${o.type} (${o.weight || 2} kg) pentru data de ${formatShortDate(o.date)}${o.time ? ' ora ' + o.time : ''}.`);
+  const fbRaw = (o.facebook || '').trim();
+  const fbInfo = resolveMessengerLink(fbRaw);
+  let fbMetaHtml = '';
+  let fbActionHtml = '';
+  if (fbRaw) {
+    if (fbInfo.url) {
+      const btnText = fbInfo.direct ? 'Deschide Messenger' : 'Deschide Facebook';
+      const linkText = fbInfo.label || fbRaw;
+      const hint = fbInfo.direct ? 'messenger' : 'facebook';
+      fbMetaHtml = `<div class="order-meta"><strong>Messenger:</strong> <a class="fb-inline-link" href="${esc(fbInfo.url)}" target="_blank" rel="noopener noreferrer" onclick="return openExternalHref(event, this, '${hint}')">${esc(linkText)}</a></div>`;
+      fbActionHtml = `<a class="act-btn act-fb" href="${esc(fbInfo.url)}" target="_blank" rel="noopener noreferrer" onclick="return openExternalHref(event, this, '${hint}')">${btnText}</a>`;
+    } else {
+      const fbSearchUrl = 'https://www.facebook.com/search/people/?q=' + encodeURIComponent(fbRaw);
+      fbMetaHtml = `<div class="order-meta"><strong>Facebook / Messenger:</strong> ${esc(fbRaw)}</div>`;
+      fbActionHtml = `<a class="act-btn act-fb" href="${fbSearchUrl}" target="_blank" rel="noopener noreferrer" onclick="return openExternalHref(event, this, 'facebook', ${JSON.stringify(fbRaw)})">Caută FB</a><button class="act-btn" onclick="copyFacebookName('${o.id}')">Copiază FB</button>`;
+    }
+  }
+
+  return `
+    <div class="order-card status-${st.cls}">
+      <div class="order-top">
+        <div class="client-name">${esc(o.client)}</div>
+        <div class="order-date-pill">${showDate ? formatShortDate(o.date) + (o.time ? ' • ' + esc(o.time) : '') : (o.time ? 'Ora ' + esc(o.time) : 'Fără oră')}</div>
+      </div>
+      <div class="order-cake-row">
+        <div>
+          <div class="cake-title">${esc(o.type)} ${o.weight ? '• ' + esc(o.weight) + ' kg' : ''}</div>
+          <div class="order-meta"><strong>Formă:</strong> ${esc(getCakeShapeLabel(o.shape, o.shapeDigit))} • ${getTiersText(o.tiers)}</div>
+        </div>
+        <div class="order-cake-svg">${buildCakeSVG(o.shape, o.tiers, 48, 48, false, o.shapeDigit, 0)}</div>
+      </div>
+      ${o.creams ? `<div class="order-meta"><strong>Creme:</strong> ${esc(o.creams)}</div>` : ''}
+      ${fbMetaHtml}
+      ${o.phone ? `<div class="order-meta"><strong>Telefon:</strong> ${esc(o.phone)}</div>` : ''}
+      ${o.notes ? `<div class="order-notes">${esc(o.notes)}</div>` : ''}
+      ${(price > 0 || adv > 0) ? `
+        <div class="money-row">
+          <span>Total: <strong>${price} Lei</strong></span>
+          <span>Avans: <strong>${adv} Lei</strong></span>
+          <span class="${rest === 0 ? 'money-paid' : 'money-rest'}">${rest === 0 ? 'Achitat integral' : 'Rest: ' + rest + ' Lei'}</span>
+        </div>` : ''}
+      <div class="order-actions">
+        <button class="act-btn act-status ${st.cls}" onclick="cycleStatus('${o.id}')">${st.label}</button>
+        <button class="act-btn" onclick="openModal('${o.id}')">Editează</button>
+        ${cleanPhone ? `<a class="act-btn act-call" href="tel:${cleanPhone}" onclick="return openExternalHref(event, this)">Sună</a>` : ''}
+        ${waPhone ? `<a class="act-btn act-wa" href="https://wa.me/${waPhone}?text=${waText}" target="_blank" rel="noopener noreferrer" onclick="return openExternalHref(event, this)">WhatsApp</a>` : ''}
+        ${fbActionHtml}
+        <button class="act-btn act-del" onclick="deleteOrder('${o.id}')">Șterge</button>
+      </div>
+    </div>
+  `;
+}
+
+function updateFbSearchHref() {
+  const btn = document.getElementById('fb-search-btn');
+  if (!btn) return;
+  const name = (document.getElementById('f-client').value || '').trim();
+  if (name) {
+    btn.href = 'https://www.facebook.com/search/people/?q=' + encodeURIComponent(name);
+  } else {
+    btn.href = '#';
+  }
+}
+
+function handleFbSearchClick(e) {
+  const nameInput = document.getElementById('f-client');
+  const name = (nameInput.value || '').trim();
+  if (!name) {
+    e.preventDefault();
+    showToast('Scrie mai întâi numele clientului!');
+    nameInput.focus();
+    return false;
+  }
+  const url = 'https://www.facebook.com/search/people/?q=' + encodeURIComponent(name);
+  const btn = document.getElementById('fb-search-btn');
+  btn.href = url;
+  if (window.AndroidNav) {
+    e.preventDefault();
+    if (typeof window.AndroidNav.openMessengerSearch === 'function') {
+      window.AndroidNav.openMessengerSearch(name, url);
+    } else if (typeof window.AndroidNav.openFacebookSearch === 'function') {
+      window.AndroidNav.openFacebookSearch(name, url);
+    } else if (typeof window.AndroidNav.openExternal === 'function') {
+      window.AndroidNav.openExternal(url);
+    }
+    return false;
+  }
+  return true;
+}
+
+function getUniqueSavedClients() {
+  const map = new Map();
+  // Iterate from newest to oldest so latest contact info wins
+  for (let i = orders.length - 1; i >= 0; i--) {
+    const o = orders[i];
+    const key = (o.client || '').trim().toLowerCase();
+    if (!key) continue;
+    if (!map.has(key)) {
+      map.set(key, {
+        client: o.client.trim(),
+        phone: (o.phone || '').trim(),
+        facebook: (o.facebook || '').trim()
+      });
+    } else {
+      const existing = map.get(key);
+      if (!existing.phone && o.phone) existing.phone = o.phone.trim();
+      if (!existing.facebook && o.facebook) existing.facebook = o.facebook.trim();
+    }
+  }
+  return Array.from(map.values());
+}
+
+function onClientNameInput() {
+  updateFbSearchHref();
+  const listEl = document.getElementById('client-ac-list');
+  if (!listEl) return;
+  const q = (document.getElementById('f-client').value || '').trim().toLowerCase();
+  if (q.length < 2) {
+    listEl.classList.remove('open');
+    listEl.innerHTML = '';
+    return;
+  }
+  const matches = getUniqueSavedClients().filter(c =>
+    c.client.toLowerCase().includes(q) || c.facebook.toLowerCase().includes(q)
+  ).slice(0, 6);
+
+  if (!matches.length || (matches.length === 1 && matches[0].client.toLowerCase() === q)) {
+    listEl.classList.remove('open');
+    listEl.innerHTML = '';
+    return;
+  }
+
+  listEl.innerHTML = matches.map((c, idx) => {
+    const subParts = [];
+    if (c.facebook) subParts.push('FB: ' + c.facebook);
+    if (c.phone) subParts.push('Tel: ' + c.phone);
+    return `<button type="button" class="autocomplete-item" data-idx="${idx}">
+      <div class="ac-name">${esc(c.client)}</div>
+      ${subParts.length ? `<div class="ac-sub">${esc(subParts.join(' • '))}</div>` : ''}
+    </button>`;
+  }).join('');
+
+  listEl.querySelectorAll('.autocomplete-item').forEach((btn, idx) => {
+    btn.onclick = () => selectAutocompleteClient(matches[idx]);
+  });
+  listEl.classList.add('open');
+}
+
+function selectAutocompleteClient(c) {
+  document.getElementById('f-client').value = c.client;
+  if (c.facebook) document.getElementById('f-facebook').value = c.facebook;
+  if (c.phone) document.getElementById('f-phone').value = c.phone;
+  updateFbSearchHref();
+  updateFbHint();
+  closeAutocomplete();
+  showToast('Date client completate automat!');
+}
+
+function closeAutocomplete() {
+  const listEl = document.getElementById('client-ac-list');
+  if (listEl) {
+    listEl.classList.remove('open');
+    listEl.innerHTML = '';
+  }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.autocomplete-wrap')) {
+    closeAutocomplete();
+  }
+});
+
+function resolveMessengerLink(raw) {
+  const s = (raw || '').trim();
+  if (!s) return { url: null, direct: false, kind: 'empty', label: '' };
+
+  // @username -> direct Messenger chat
+  if (s.startsWith('@') && s.length > 1 && !/\s/.test(s)) {
+    const user = s.slice(1).replace(/^\/+|\/+$/g, '');
+    return { url: 'https://m.me/' + encodeURIComponent(user), direct: true, kind: 'direct', label: 'm.me/' + user };
+  }
+
+  // Pure numeric Facebook ID (8+ digits)
+  if (/^\d{8,}$/.test(s)) {
+    return { url: 'https://m.me/' + s, direct: true, kind: 'direct', label: 'm.me/' + s };
+  }
+
+  // Check if it looks like a URL (with or without https://)
+  const looksLikeUrl = /^https?:\/\//i.test(s) || /^(www\.|m\.|mbasic\.)?(facebook\.com|fb\.com|fb\.me|messenger\.com|m\.me)\//i.test(s);
+  if (looksLikeUrl) {
+    const normalized = /^https?:\/\//i.test(s) ? s : ('https://' + s);
+    try {
+      const u = new URL(normalized);
+      const host = u.hostname.toLowerCase().replace(/^(www|m|mbasic|web|touch)\./, '');
+      const segs = u.pathname.split('/').filter(Boolean);
+
+      // Already m.me/<target>
+      if (host === 'm.me' && segs[0]) {
+        return { url: 'https://m.me/' + encodeURIComponent(segs[0]), direct: true, kind: 'direct', label: 'm.me/' + segs[0] };
+      }
+
+      // messenger.com/t/<id> or facebook.com/messages/t/<id>
+      if (host === 'messenger.com' && segs[0] === 't' && segs[1]) {
+        return { url: 'https://m.me/' + encodeURIComponent(segs[1]), direct: true, kind: 'direct', label: 'm.me/' + segs[1] };
+      }
+      if ((host === 'facebook.com' || host === 'fb.com') && segs[0] === 'messages' && segs[1] === 't' && segs[2]) {
+        return { url: 'https://m.me/' + encodeURIComponent(segs[2]), direct: true, kind: 'direct', label: 'm.me/' + segs[2] };
+      }
+
+      // facebook.com/profile.php?id=1000...
+      if (host === 'facebook.com' || host === 'fb.com' || host === 'fb.me') {
+        if (segs[0] && segs[0].toLowerCase() === 'profile.php') {
+          const idParam = u.searchParams.get('id');
+          if (idParam && /^\d+$/.test(idParam)) {
+            return { url: 'https://m.me/' + idParam, direct: true, kind: 'direct', label: 'm.me/' + idParam };
+          }
+          return { url: normalized, direct: false, kind: 'profile', label: 'Deschide profil Facebook' };
+        }
+
+        // facebook.com/people/Nume-Client/1000123456789/
+        if (segs[0] && segs[0].toLowerCase() === 'people' && segs[2] && /^\d+$/.test(segs[2])) {
+          return { url: 'https://m.me/' + segs[2], direct: true, kind: 'direct', label: 'm.me/' + segs[2] };
+        }
+
+        // facebook.com/share/... (opaque share link - cannot convert offline)
+        if (segs[0] && segs[0].toLowerCase() === 'share') {
+          return { url: normalized, direct: false, kind: 'share', label: 'Link Facebook (profil)' };
+        }
+
+        // Standard facebook.com/<username>
+        const reserved = ['share','profile.php','messages','groups','pages','watch','reel','reels','stories','story.php','photo','photo.php','permalink.php','people','pg','p','l.php','login','help','marketplace','events','friends','home.php','hashtag'];
+        if (segs[0] && !reserved.includes(segs[0].toLowerCase()) && !/^pfbid/i.test(segs[0])) {
+          return { url: 'https://m.me/' + encodeURIComponent(segs[0]), direct: true, kind: 'direct', label: 'm.me/' + segs[0] };
+        }
+      }
+
+      // Any other valid URL
+      return { url: normalized, direct: false, kind: 'other', label: s };
+    } catch (err) {
+      return { url: normalized, direct: false, kind: 'other', label: s };
+    }
+  }
+
+  // Plain name (e.g. "Elena Popescu")
+  return { url: null, direct: false, kind: 'name', label: s };
+}
+
+function updateFbHint() {
+  const el = document.getElementById('fb-hint');
+  if (!el) return;
+  const val = document.getElementById('f-facebook').value;
+  const info = resolveMessengerLink(val);
+  el.className = 'fb-hint';
+  if (info.kind === 'empty') {
+    el.textContent = '';
+  } else if (info.kind === 'direct') {
+    el.classList.add('ok');
+    el.textContent = '✓ Deschide direct chat-ul Messenger (' + info.label + ') când apeși pe link!';
+  } else if (info.kind === 'share') {
+    el.classList.add('warn');
+    el.textContent = '⚠ Linkul „facebook.com/share/...” deschide profilul Facebook, nu direct chat-ul. Pentru chat direct, scrie @username sau linkul m.me/nume.';
+  } else if (info.url) {
+    el.classList.add('info');
+    el.textContent = 'ℹ Linkul va deschide pagina/profilul Facebook (apoi apeși „Mesaj”).';
+  } else {
+    el.classList.add('info');
+    el.textContent = 'ℹ Nume simplu — pe card apare butonul „Copiază FB” ca să îl cauți rapid în Messenger.';
+  }
+}
+
+function copyFacebookName(id) {
+  const o = orders.find(x => x.id === id);
+  if (!o || !o.facebook) return;
+  const txt = o.facebook.trim();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast('Nume FB copiat — caută în Messenger!')).catch(() => copyTextFallback(txt));
+  } else {
+    copyTextFallback(txt);
+  }
+}
+
+function copyTextFallback(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showToast('Nume FB copiat — caută în Messenger!');
+  } catch (e) {
+    showToast('Facebook: ' + text);
+  }
+  document.body.removeChild(ta);
+}
+
+/* Order CRUD */
+function initCreamChips() {
+  const wrap = document.getElementById('cream-chips');
+  wrap.innerHTML = CREAMS.map(c => `<button type="button" class="chip" onclick="toggleCreamChip(this, '${c}')">${c}</button>`).join('');
+}
+
+function toggleCreamChip(btn, name) {
+  const input = document.getElementById('f-creams');
+  let parts = input.value.split(',').map(s => s.trim()).filter(Boolean);
+  const idx = parts.findIndex(p => p.toLowerCase() === name.toLowerCase());
+  if (idx >= 0) {
+    parts.splice(idx, 1);
+    btn.classList.remove('selected');
+  } else {
+    parts.push(name);
+    btn.classList.add('selected');
+  }
+  input.value = parts.join(', ');
+}
+
+function syncChipsWithInput() {
+  const val = (document.getElementById('f-creams').value || '').toLowerCase();
+  document.querySelectorAll('#cream-chips .chip').forEach(ch => {
+    ch.classList.toggle('selected', val.includes(ch.textContent.toLowerCase()));
+  });
+}
+
+function autoEstimatePrice() {
+  // Auto-suggest price only if creating new order and price wasn't manually locked
+  if (document.getElementById('f-id').value) return;
+  const type = document.getElementById('f-type').value;
+  const kg = parseFloat(document.getElementById('f-weight').value) || 0;
+  let rate = 110;
+  if (type === 'Trio Mousse') rate = 120;
+  else if (type === 'Tort Personalizat') rate = 130;
+  else if (type === 'Tort Nuntă / Botez') rate = 140;
+  else if (type === 'Tort Diplomat & Fructe') rate = 105;
+  else if (type === 'Platou Prăjituri / Altele') rate = 95;
+  if (kg > 0) {
+    document.getElementById('f-price').value = Math.round(rate * kg);
+  }
+}
+
+function openModal(orderId, prefillDate) {
+  const form = document.getElementById('order-form');
+  form.reset();
+  document.getElementById('f-id').value = '';
+
+  if (orderId) {
+    const o = orders.find(x => x.id === orderId);
+    if (!o) return;
+    document.getElementById('modal-title').textContent = 'Editează Comanda';
+    document.getElementById('f-id').value = o.id;
+    document.getElementById('f-client').value = o.client || '';
+    document.getElementById('f-facebook').value = o.facebook || '';
+    document.getElementById('f-phone').value = o.phone || '';
+    document.getElementById('f-status').value = o.status || 'preg';
+    document.getElementById('f-date').value = o.date || selectedDate;
+    document.getElementById('f-time').value = o.time || '';
+    document.getElementById('f-type').value = o.type || 'Duo Mousse';
+    document.getElementById('f-weight').value = o.weight || 2;
+    document.getElementById('f-shape').value = o.shape || 'rotund';
+    document.getElementById('f-tiers').value = String(o.tiers || 1);
+    document.getElementById('f-shape-digit').value = o.shapeDigit || '';
+    document.getElementById('f-creams').value = o.creams || '';
+    document.getElementById('f-price').value = o.price || '';
+    document.getElementById('f-advance').value = o.advance || 0;
+    document.getElementById('f-notes').value = o.notes || '';
+  } else {
+    document.getElementById('modal-title').textContent = 'Comandă Nouă';
+    document.getElementById('f-date').value = prefillDate || selectedDate || todayStr;
+    document.getElementById('f-weight').value = 2;
+    document.getElementById('f-shape').value = 'rotund';
+    document.getElementById('f-tiers').value = '1';
+    document.getElementById('f-shape-digit').value = '';
+    document.getElementById('f-advance').value = 0;
+    autoEstimatePrice();
+  }
+  syncChipsWithInput();
+  onShapeChange();
+  updateFbSearchHref();
+  updateFbHint();
+  closeAutocomplete();
+  document.getElementById('order-modal').classList.add('open');
+}
+
+function closeModal() {
+  closeAutocomplete();
+  document.getElementById('order-modal').classList.remove('open');
+}
+
+function backdropClose(e) {
+  if (e.target.id === 'order-modal') closeModal();
+}
+
+function saveOrder(e) {
+  e.preventDefault();
+  const id = document.getElementById('f-id').value;
+  const data = {
+    id: id || ('cmd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+    client: document.getElementById('f-client').value.trim(),
+    facebook: document.getElementById('f-facebook').value.trim(),
+    phone: document.getElementById('f-phone').value.trim(),
+    status: document.getElementById('f-status').value,
+    date: document.getElementById('f-date').value,
+    time: document.getElementById('f-time').value,
+    type: document.getElementById('f-type').value,
+    weight: parseFloat(document.getElementById('f-weight').value) || 0,
+    shape: document.getElementById('f-shape').value || 'rotund',
+    shapeDigit: (document.getElementById('f-shape').value === 'cifra') ? (document.getElementById('f-shape-digit').value || '').trim() : '',
+    tiers: parseInt(document.getElementById('f-tiers').value, 10) || 1,
+    creams: document.getElementById('f-creams').value.trim(),
+    price: parseFloat(document.getElementById('f-price').value) || 0,
+    advance: parseFloat(document.getElementById('f-advance').value) || 0,
+    notes: document.getElementById('f-notes').value.trim()
+  };
+
+  if (id) {
+    const idx = orders.findIndex(x => x.id === id);
+    if (idx >= 0) orders[idx] = data;
+    showToast('Comandă actualizată!');
+  } else {
+    orders.push(data);
+    showToast('Comandă salvată!');
+  }
+
+  persistOrders();
+  cloudUpsertOrder(data);
+  selectedDate = data.date;
+  const [y, m] = data.date.split('-').map(Number);
+  calYear = y;
+  calMonth = m - 1;
+
+  closeModal();
+  renderCalendarView();
+  renderOrdersList();
+  renderSettingsStats();
+}
+
+function cycleStatus(id) {
+  const o = orders.find(x => x.id === id);
+  if (!o) return;
+  const seq = ['preg', 'gata', 'livrat'];
+  const next = seq[(seq.indexOf(o.status || 'preg') + 1) % seq.length];
+  o.status = next;
+  persistOrders();
+  cloudUpsertOrder(o);
+  renderCalendarView();
+  renderOrdersList();
+  renderSettingsStats();
+  showToast('Status: ' + statusMeta(next).label);
+}
+
+function deleteOrder(id) {
+  const o = orders.find(x => x.id === id);
+  if (!o) return;
+  if (!confirm(`Ștergi comanda pentru ${o.client} (${formatShortDate(o.date)})?`)) return;
+  orders = orders.filter(x => x.id !== id);
+  persistOrders();
+  cloudDeleteOrder(id);
+  renderCalendarView();
+  renderOrdersList();
+  renderSettingsStats();
+  showToast('Comandă ștearsă');
+}
+
+/* Settings & Backup */
+function renderSettingsStats() {
+  const now = new Date();
+  const ymPrefix = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  let count = 0, total = 0, rest = 0;
+  orders.forEach(o => {
+    if (o.date && o.date.startsWith(ymPrefix)) {
+      count++;
+      const p = parseFloat(o.price) || 0;
+      const a = parseFloat(o.advance) || 0;
+      total += p;
+      rest += Math.max(0, p - a);
+    }
+  });
+  document.getElementById('set-orders-count').textContent = count;
+  document.getElementById('set-total-lei').textContent = total + ' Lei';
+  document.getElementById('set-rest-lei').textContent = rest + ' Lei';
+}
+
+function downloadBlob(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 250);
+}
+
+function exportBackupJSON() {
+  const payload = JSON.stringify({ app: 'CofetariaSimona', exportedAt: new Date().toISOString(), orders }, null, 2);
+  downloadBlob(payload, `backup_comenzi_simona_${todayStr}.json`, 'application/json');
+  showToast('Backup JSON descărcat!');
+}
+
+function copyBackupText() {
+  const payload = JSON.stringify({ app: 'CofetariaSimona', exportedAt: new Date().toISOString(), orders });
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(payload).then(() => showToast('Backup copiat în clipboard!')).catch(() => fallbackCopy(payload));
+  } else {
+    fallbackCopy(payload);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.getElementById('restore-text');
+  ta.value = text;
+  ta.select();
+  try { document.execCommand('copy'); showToast('Backup copiat! Îl poți lipi în WhatsApp / Notițe.'); }
+  catch (e) { showToast('Textul a fost pus în caseta de mai jos — copiază-l manual.'); }
+}
+
+function exportCSV() {
+  const headers = ['Data','Ora','Client','Facebook / Messenger','Telefon','Tip Tort','Greutate (kg)','Creme','Pret (Lei)','Avans (Lei)','Rest (Lei)','Status','Observatii'];
+  const rows = orders.slice().sort((a,b) => a.date.localeCompare(b.date)).map(o => {
+    const p = parseFloat(o.price) || 0;
+    const a = parseFloat(o.advance) || 0;
+    return [
+      o.date, o.time || '', o.client, o.facebook || '', o.phone || '', o.type, o.weight || '',
+      o.creams || '', p, a, Math.max(0, p - a), statusMeta(o.status).label, o.notes || ''
+    ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
+  });
+  const csv = '\uFEFF' + [headers.join(','), ...rows].join('\r\n');
+  downloadBlob(csv, `comenzi_simona_${todayStr}.csv`, 'text/csv;charset=utf-8');
+  showToast('Fișier CSV (Excel) descărcat!');
+}
+
+function applyImportedData(rawText) {
+  try {
+    const parsed = JSON.parse(rawText);
+    const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.orders) ? parsed.orders : null);
+    if (!list) throw new Error('Format invalid');
+    if (!confirm(`Vrei să restaurezi ${list.length} comenzi? Comenzile curente vor fi înlocuite.`)) return;
+    orders = list;
+    persistOrders();
+    cloudReplaceAllOrders(orders);
+    renderCalendarView();
+    renderOrdersList();
+    renderSettingsStats();
+    showToast(`${list.length} comenzi restaurate cu succes!`);
+  } catch (err) {
+    alert('Fișierul sau textul de backup nu este valid.');
+  }
+}
+
+function importBackupFile(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => applyImportedData(ev.target.result);
+  reader.readAsText(file, 'UTF-8');
+  e.target.value = '';
+}
+
+function restoreFromText() {
+  const txt = document.getElementById('restore-text').value.trim();
+  if (!txt) return showToast('Lipește mai întâi textul de backup.');
+  applyImportedData(txt);
+}
+
+function loadSampleData() {
+  const d1 = new Date();
+  const d2 = new Date();
+  d2.setDate(d2.getDate() + 2);
+  orders.push(
+    {
+      id: 'demo_1_' + Date.now(),
+      client: 'Elena Ionescu',
+      facebook: 'Elena Ionescu (Mami de Sofia)',
+      phone: '0722111222',
+      status: 'preg',
+      date: toISODate(d1),
+      time: '14:00',
+      type: 'Trio Mousse',
+      weight: 2.5,
+      creams: 'Ciocolată Neagră, Fistic, Zmeură',
+      price: 300,
+      advance: 100,
+      notes: 'Mesaj: La mulți ani, Sofia! Decor minimalist roz cu fructe proaspete.'
+    },
+    {
+      id: 'demo_2_' + Date.now(),
+      client: 'Andrei Georgescu',
+      facebook: '@andrei.georgescu',
+      phone: '0744333444',
+      status: 'gata',
+      date: toISODate(d2),
+      time: '11:30',
+      type: 'Tort Personalizat',
+      weight: 3,
+      creams: 'Ciocolată Albă, Fructe de Pădure',
+      price: 390,
+      advance: 150,
+      notes: 'Print comestibil cu tematică fotbal, etichetă personalizată.'
+    }
+  );
+  persistOrders();
+  orders.slice(-2).forEach(o => cloudUpsertOrder(o));
+  renderCalendarView();
+  renderOrdersList();
+  renderSettingsStats();
+  showToast('2 comenzi demonstrative adăugate!');
+}
+
+function clearAllOrders() {
+  if (!confirm('Sigur vrei să ștergi TOATE comenzile? Asigură-te că ai salvat mai întâi un backup!')) return;
+  orders = [];
+  persistOrders();
+  cloudClearAllOrders();
+  renderCalendarView();
+  renderOrdersList();
+  renderSettingsStats();
+  showToast('Toate comenzile au fost șterse.');
+}
+
+/* ================= A4 PRINT & PDF GENERATOR ================= */
+function addDaysISO(iso, deltaDays) {
+  const [y, m, d] = iso.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  dt.setDate(dt.getDate() + deltaDays);
+  return toISODate(dt);
+}
+
+function diffDaysInclusive(startIso, endIso) {
+  const [y1, m1, d1] = startIso.split('-').map(Number);
+  const [y2, m2, d2] = endIso.split('-').map(Number);
+  const t1 = new Date(y1, m1 - 1, d1).getTime();
+  const t2 = new Date(y2, m2 - 1, d2).getTime();
+  return Math.max(1, Math.round((t2 - t1) / 86400000) + 1);
+}
+
+function openPrintModal() {
+  const baseDate = selectedDate || todayStr;
+  document.getElementById('p-start').value = baseDate;
+  document.getElementById('p-days').value = 7;
+  document.getElementById('p-end').value = addDaysISO(baseDate, 6);
+  document.querySelectorAll('#print-presets .preset-pill').forEach(b => {
+    b.classList.toggle('active', b.dataset.preset === '7');
+  });
+  refreshPrintPreview();
+  document.getElementById('print-modal').classList.add('open');
+}
+
+function closePrintModal() {
+  document.getElementById('print-modal').classList.remove('open');
+}
+
+function printBackdropClose(e) {
+  if (e.target.id === 'print-modal') closePrintModal();
+}
+
+function applyPrintPreset(preset, btn) {
+  document.querySelectorAll('#print-presets .preset-pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const baseDate = document.getElementById('p-start').value || selectedDate || todayStr;
+
+  if (preset === 'week') {
+    const [y, m, d] = baseDate.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    const offsetMon = (dt.getDay() + 6) % 7; // Monday = 0
+    dt.setDate(dt.getDate() - offsetMon);
+    const monIso = toISODate(dt);
+    const sunIso = addDaysISO(monIso, 6);
+    document.getElementById('p-start').value = monIso;
+    document.getElementById('p-days').value = 7;
+    document.getElementById('p-end').value = sunIso;
+  } else {
+    const days = Math.max(1, parseInt(preset, 10) || 7);
+    document.getElementById('p-start').value = baseDate;
+    document.getElementById('p-days').value = days;
+    document.getElementById('p-end').value = addDaysISO(baseDate, days - 1);
+  }
+  refreshPrintPreview();
+}
+
+function onPrintStartOrDaysChange() {
+  const start = document.getElementById('p-start').value;
+  let days = parseInt(document.getElementById('p-days').value, 10);
+  if (!start || isNaN(days) || days < 1) return;
+  if (days > 60) { days = 60; document.getElementById('p-days').value = 60; }
+  document.getElementById('p-end').value = addDaysISO(start, days - 1);
+  document.querySelectorAll('#print-presets .preset-pill').forEach(b => {
+    b.classList.toggle('active', b.dataset.preset === String(days));
+  });
+  refreshPrintPreview();
+}
+
+function onPrintEndChange() {
+  const start = document.getElementById('p-start').value;
+  const end = document.getElementById('p-end').value;
+  if (!start || !end) return;
+  if (end < start) {
+    document.getElementById('p-end').value = start;
+    document.getElementById('p-days').value = 1;
+  } else {
+    document.getElementById('p-days').value = diffDaysInclusive(start, end);
+  }
+  document.querySelectorAll('#print-presets .preset-pill').forEach(b => b.classList.remove('active'));
+  refreshPrintPreview();
+}
+
+function getPrintSelection() {
+  const start = document.getElementById('p-start').value || todayStr;
+  const end = document.getElementById('p-end').value || start;
+  const days = diffDaysInclusive(start, end);
+  const onlyActive = document.getElementById('p-only-active').checked;
+  const showMoney = document.getElementById('p-show-money').checked;
+  const splitTiersEl = document.getElementById('p-split-tiers');
+  const splitTiers = splitTiersEl ? splitTiersEl.checked : true;
+
+  const list = orders
+    .filter(o => o.date && o.date >= start && o.date <= end && (!onlyActive || o.status !== 'livrat'))
+    .sort((a, b) => (a.date + ' ' + (a.time || '99:99')).localeCompare(b.date + ' ' + (b.time || '99:99')));
+
+  let totalKg = 0, totalLei = 0, totalRest = 0;
+  const labelItems = [];
+  list.forEach((o, idx) => {
+    totalKg += parseFloat(o.weight) || 0;
+    const p = parseFloat(o.price) || 0;
+    const a = parseFloat(o.advance) || 0;
+    totalLei += p;
+    totalRest += Math.max(0, p - a);
+
+    const tCount = Math.max(1, Math.min(4, parseInt(o.tiers, 10) || 1));
+    if (splitTiers && tCount > 1) {
+      for (let t = 1; t <= tCount; t++) {
+        labelItems.push({ order: o, orderNum: idx + 1, tierIndex: t, totalTiers: tCount });
+      }
+    } else {
+      labelItems.push({ order: o, orderNum: idx + 1, tierIndex: 0, totalTiers: tCount });
+    }
+  });
+
+  return {
+    start,
+    end,
+    days,
+    onlyActive,
+    showMoney,
+    splitTiers,
+    list,
+    labelItems,
+    totalKg: Math.round(totalKg * 10) / 10,
+    totalLei,
+    totalRest
+  };
+}
+
+function refreshPrintPreview() {
+  const sel = getPrintSelection();
+  const sumEl = document.getElementById('p-summary');
+  const boxEl = document.getElementById('p-preview-box');
+
+  const periodTxt = sel.days === 1
+    ? formatShortDate(sel.start)
+    : `${formatShortDate(sel.start)} – ${formatShortDate(sel.end)} (${sel.days} zile)`;
+
+  const labelsInfo = (sel.labelItems.length !== sel.list.length)
+    ? ` (${sel.labelItems.length} etichete)`
+    : '';
+
+  sumEl.innerHTML = `<span>${sel.list.length} ${sel.list.length === 1 ? 'comandă' : 'comenzi'}${labelsInfo} • ${sel.totalKg} kg</span><span>${sel.showMoney ? sel.totalLei + ' Lei (Rest: ' + sel.totalRest + ' Lei)' : periodTxt}</span>`;
+
+  if (!sel.list.length) {
+    boxEl.innerHTML = `<div style="text-align:center;color:var(--muted);padding:16px 8px;font-size:13px;">Nu există comenzi în intervalul ${periodTxt}.</div>`;
+    return;
+  }
+
+  boxEl.innerHTML = sel.list.map((o, idx) => {
+    const tCount = Math.max(1, Math.min(4, parseInt(o.tiers, 10) || 1));
+    const multiBadge = (sel.splitTiers && tCount > 1)
+      ? ` • <strong style="color:var(--accent);">${tCount} etichete (câte una/etaj)</strong>`
+      : '';
+    return `
+    <div class="pv-item">
+      <div class="pv-num">${idx + 1}</div>
+      <div class="pv-body">
+        <div class="pv-top">${esc(o.client)} — ${esc(o.type)}${o.weight ? ' (' + esc(o.weight) + ' kg)' : ''}</div>
+        <div class="pv-sub">${formatDateRO(o.date)}${o.time ? ' • Ora ' + esc(o.time) : ''} • ${esc(getCakeShapeLabel(o.shape, o.shapeDigit))}, ${getTiersText(o.tiers)}${multiBadge}</div>
+      </div>
+    </div>
+  `;
+  }).join('');
+}
+
+function buildPrintSheetHTML(sel) {
+  const periodLabel = sel.days === 1
+    ? formatDateRO(sel.start) + ' (' + formatShortDate(sel.start) + ')'
+    : `${formatShortDate(sel.start)} – ${formatShortDate(sel.end)} (${sel.days} zile)`;
+
+  const headerHtml = `
+    <div class="a4-header">
+      <div>
+        <div class="a4-title">COFETĂRIA SIMONA — FIȘĂ COMENZI</div>
+        <div class="a4-period">Perioadă: <strong>${esc(periodLabel)}</strong></div>
+      </div>
+      <div class="a4-stats">
+        <div><strong>${sel.list.length}</strong> ${sel.list.length === 1 ? 'comandă' : 'comenzi'}${(sel.labelItems.length !== sel.list.length) ? ` (<strong>${sel.labelItems.length}</strong> etichete)` : ''} • <strong>${sel.totalKg} kg</strong> total</div>
+        ${sel.showMoney ? `<div>Total: <strong>${sel.totalLei} Lei</strong> • Rest de încasat: <strong>${sel.totalRest} Lei</strong></div>` : ''}
+      </div>
+    </div>
+  `;
+
+  const cards = sel.labelItems.map((item) => {
+    const o = item.order;
+    const p = parseFloat(o.price) || 0;
+    const a = parseFloat(o.advance) || 0;
+    const r = Math.max(0, p - a);
+    const fbShort = (o.facebook || '').length > 34 ? o.facebook.slice(0, 34) + '…' : (o.facebook || '');
+    const tierBadge = getTierRoleLabel(item.tierIndex, item.totalTiers);
+    const capSub = item.tierIndex > 0 ? `Etaj ${item.tierIndex}/${item.totalTiers}` : getTiersText(o.tiers);
+    return `
+      <div class="a4-card">
+        <div>
+          <div class="a4-card-head">
+            <div class="a4-num-wrap">
+              <span class="a4-num">#${item.orderNum}</span>
+              <span class="a4-check"></span>
+              ${tierBadge ? `<span class="a4-tier-badge">${esc(tierBadge)}</span>` : ''}
+            </div>
+            <div class="a4-date">${formatDateRO(o.date)}${o.time ? ' • ' + esc(o.time) : ''}</div>
+          </div>
+          <div class="a4-body-flex">
+            <div class="a4-body-info">
+              <div class="a4-client">${esc(o.client)}</div>
+              <div class="a4-line"><strong>${esc(o.type)}</strong>${o.weight ? ' • <strong>' + esc(o.weight) + ' kg</strong>' : ''}</div>
+              <div class="a4-line"><strong>Formă:</strong> ${esc(getCakeShapeLabel(o.shape, o.shapeDigit))} • <strong>${getTiersText(o.tiers)}</strong></div>
+              ${o.creams ? `<div class="a4-line"><strong>Creme:</strong> ${esc(o.creams)}</div>` : ''}
+              ${(o.phone || fbShort) ? `<div class="a4-line">${o.phone ? '<strong>Tel:</strong> ' + esc(o.phone) : ''}${o.phone && fbShort ? ' • ' : ''}${fbShort ? '<strong>FB:</strong> ' + esc(fbShort) : ''}</div>` : ''}
+            </div>
+            <div class="a4-svg-wrap">
+              ${buildCakeSVG(o.shape, o.tiers, 56, 56, true, o.shapeDigit, item.tierIndex)}
+              <div class="a4-svg-cap">${esc(getCakeShapeLabel(o.shape, o.shapeDigit))}<br>${esc(capSub)}</div>
+            </div>
+          </div>
+          ${o.notes ? `<div class="a4-notes"><strong>Decor / Mesaj:</strong> ${esc(o.notes)}</div>` : ''}
+          ${sel.showMoney ? `<div class="a4-money"><span>Total: ${p} Lei</span><span>Avans: ${a} Lei</span><span>${r === 0 && p > 0 ? 'ACHITAT' : 'Rest: ' + r + ' Lei'}</span></div>` : ''}
+        </div>
+        <div class="a4-cut-line">✂ - - - - - - - - - - - - - - - - - - -</div>
+      </div>
+    `;
+  }).join('');
+  const bodyHtml = `<div class="a4-grid-2">${cards}</div>`;
+
+  const now = new Date();
+  const genTime = `${formatShortDate(toISODate(now))} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  return headerHtml + bodyHtml + `<div class="a4-footer">Generat din Comenzi Simona • ${genTime}</div>`;
+}
+
+function executePrintA4() {
+  const sel = getPrintSelection();
+  if (!sel.list.length) {
+    showToast('Nu există comenzi de printat în această perioadă!');
+    return;
+  }
+  const sheet = document.getElementById('print-sheet-area');
+  sheet.innerHTML = buildPrintSheetHTML(sel);
+  const jobName = `Comenzi_Simona_A4_${sel.start}_la_${sel.end}`;
+
+  if (window.AndroidPrint && typeof window.AndroidPrint.printPage === 'function') {
+    window.AndroidPrint.printPage(jobName);
+  } else {
+    const prevTitle = document.title;
+    document.title = jobName;
+    window.print();
+    setTimeout(() => { document.title = prevTitle; }, 500);
+  }
+}
+
+/* Pure-JS Canvas -> Multi-page ISO A4 PDF Generator (100% offline, perfect Romanian diacritics) */
+function wrapCanvasText(ctx, text, maxWidth) {
+  const words = String(text || '').split(/\s+/);
+  const lines = [];
+  let line = '';
+  for (let i = 0; i < words.length; i++) {
+    const test = line ? (line + ' ' + words[i]) : words[i];
+    if (ctx.measureText(test).width > maxWidth && line) {
+      lines.push(line);
+      line = words[i];
+    } else {
+      line = test;
+    }
+  }
+  if (line) lines.push(line);
+  return lines.length ? lines : [''];
+}
+
+function buildMultiPagePdfFromJpegs(jpegByteArrays) {
+  const enc = new TextEncoder();
+  const chunks = [];
+  let offset = 0;
+  const offsets = [0];
+
+  function pushStr(str) {
+    const b = enc.encode(str);
+    chunks.push(b);
+    offset += b.length;
+  }
+  function pushBytes(arr) {
+    chunks.push(arr);
+    offset += arr.length;
+  }
+  function startObj(num) {
+    offsets[num] = offset;
+    pushStr(num + ' 0 obj\n');
+  }
+
+  pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
+
+  const pageCount = jpegByteArrays.length;
+  // Object IDs: 1 = Catalog, 2 = Pages
+  // For each page i (0..N-1):
+  //   pageObj = 3 + i*3
+  //   imgObj  = 4 + i*3
+  //   cntObj  = 5 + i*3
+  startObj(1);
+  pushStr('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+  const kids = [];
+  for (let i = 0; i < pageCount; i++) kids.push((3 + i * 3) + ' 0 R');
+  startObj(2);
+  pushStr(`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${pageCount} >>\nendobj\n`);
+
+  // ISO A4 in PDF points: 595.28 x 841.89
+  const pw = 595.28, ph = 841.89;
+  for (let i = 0; i < pageCount; i++) {
+    const jpg = jpegByteArrays[i];
+    const pageObj = 3 + i * 3;
+    const imgObj = 4 + i * 3;
+    const cntObj = 5 + i * 3;
+    const imgName = '/Im' + i;
+
+    startObj(pageObj);
+    pushStr(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << ${imgName} ${imgObj} 0 R >> >> /Contents ${cntObj} 0 R >>\nendobj\n`);
+
+    startObj(imgObj);
+    pushStr(`<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`);
+    pushBytes(jpg);
+    pushStr('\nendstream\nendobj\n');
+
+    const streamStr = `q\n${pw} 0 0 ${ph} 0 0 cm\n${imgName} Do\nQ\n`;
+    startObj(cntObj);
+    pushStr(`<< /Length ${streamStr.length} >>\nstream\n${streamStr}endstream\nendobj\n`);
+  }
+
+  const xrefPos = offset;
+  const totalObjs = 3 + pageCount * 3;
+  pushStr(`xref\n0 ${totalObjs}\n`);
+  pushStr('0000000000 65535 f \n');
+  for (let i = 1; i < totalObjs; i++) {
+    pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+  }
+  pushStr(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+
+  const totalLen = chunks.reduce((s, c) => s + c.length, 0);
+  const out = new Uint8Array(totalLen);
+  let pos = 0;
+  for (let i = 0; i < chunks.length; i++) {
+    out.set(chunks[i], pos);
+    pos += chunks[i].length;
+  }
+  return out;
+}
+
+function downloadDirectPdfA4() {
+  const sel = getPrintSelection();
+  if (!sel.list.length) {
+    showToast('Nu există comenzi în această perioadă!');
+    return;
+  }
+  // Inside Capacitor APK, native PrintManager already offers one-tap "Salvare ca PDF" with full OS support
+  if (window.AndroidPrint && typeof window.AndroidPrint.printPage === 'function') {
+    showToast('Alege „Salvare ca PDF” în fereastra Android!');
+    executePrintA4();
+    return;
+  }
+
+  const W = 1240, H = 1754; // A4 @ 150 DPI
+  const M = 65; // margin
+  const contentW = W - M * 2;
+  const colGap = 24;
+  const cardW = (contentW - colGap) / 2;
+
+  const pages = [];
+  let canvas, ctx, curY, pageNum = 0;
+
+  function newPage() {
+    canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, W, H);
+    pageNum++;
+    pages.push(canvas);
+
+    // Header on every page
+    ctx.fillStyle = '#222222';
+    ctx.font = 'bold 34px Arial, sans-serif';
+    ctx.fillText('COFETĂRIA SIMONA — FIȘĂ COMENZI', M, M + 32);
+
+    const periodLabel = sel.days === 1
+      ? `${formatDateRO(sel.start)} (${formatShortDate(sel.start)})`
+      : `${formatShortDate(sel.start)} – ${formatShortDate(sel.end)} (${sel.days} zile)`;
+
+    ctx.font = '22px Arial, sans-serif';
+    ctx.fillStyle = '#444444';
+    const lblCountTxt = (sel.labelItems.length !== sel.list.length) ? ` (${sel.labelItems.length} etichete)` : '';
+    ctx.fillText(`Perioadă: ${periodLabel}   •   ${sel.list.length} comenzi${lblCountTxt}   •   ${sel.totalKg} kg total` + (sel.showMoney ? `   •   Rest: ${sel.totalRest} Lei` : ''), M, M + 68);
+
+    ctx.strokeStyle = '#222222';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(M, M + 84);
+    ctx.lineTo(W - M, M + 84);
+    ctx.stroke();
+
+    curY = M + 106;
+  }
+
+  function measureCard(item) {
+    const o = item.order;
+    const pad = 16;
+    const iconBoxW = 114;
+    const iconBoxH = 122;
+    const topInnerW = cardW - pad * 2 - iconBoxW - 12;
+    const fullInnerW = cardW - pad * 2;
+    const rows = [];
+    ctx.font = 'bold 23px Arial, sans-serif';
+    rows.push({ font: 'bold 23px Arial, sans-serif', color: '#111', lines: wrapCanvasText(ctx, o.client, topInnerW), gap: 28 });
+
+    const cakeStr = `${o.type}${o.weight ? ' • ' + o.weight + ' kg' : ''}`;
+    ctx.font = 'bold 20px Arial, sans-serif';
+    rows.push({ font: 'bold 20px Arial, sans-serif', color: '#3D2B1F', lines: wrapCanvasText(ctx, cakeStr, topInnerW), gap: 25 });
+
+    const shapeStr = `Formă: ${getCakeShapeLabel(o.shape, o.shapeDigit)} • ${getTiersText(o.tiers)}`;
+    ctx.font = 'bold 19px Arial, sans-serif';
+    rows.push({ font: 'bold 19px Arial, sans-serif', color: '#222', lines: wrapCanvasText(ctx, shapeStr, topInnerW), gap: 24 });
+
+    if (o.creams) {
+      ctx.font = '19px Arial, sans-serif';
+      rows.push({ font: '19px Arial, sans-serif', color: '#222', lines: wrapCanvasText(ctx, 'Creme: ' + o.creams, fullInnerW), gap: 24 });
+    }
+    const contact = [o.phone ? 'Tel: ' + o.phone : '', o.facebook ? 'FB: ' + (o.facebook.length > 32 ? o.facebook.slice(0, 32) + '…' : o.facebook) : ''].filter(Boolean).join(' • ');
+    if (contact) {
+      ctx.font = '18px Arial, sans-serif';
+      rows.push({ font: '18px Arial, sans-serif', color: '#444', lines: wrapCanvasText(ctx, contact, fullInnerW), gap: 23 });
+    }
+    if (o.notes) {
+      ctx.font = 'italic 18px Arial, sans-serif';
+      rows.push({ font: 'italic 18px Arial, sans-serif', color: '#333', lines: wrapCanvasText(ctx, 'Decor / Mesaj: ' + o.notes, fullInnerW), gap: 23 });
+    }
+    if (sel.showMoney) {
+      const p = parseFloat(o.price) || 0, a = parseFloat(o.advance) || 0, r = Math.max(0, p - a);
+      const mStr = `Total: ${p} Lei  |  Avans: ${a} Lei  |  ${r === 0 && p > 0 ? 'ACHITAT' : 'Rest: ' + r + ' Lei'}`;
+      ctx.font = 'bold 18px Arial, sans-serif';
+      rows.push({ font: 'bold 18px Arial, sans-serif', color: '#93395F', lines: wrapCanvasText(ctx, mStr, fullInnerW), gap: 25 });
+    }
+
+    let textH = 0;
+    rows.forEach(r => { textH += r.lines.length * r.gap + 4; });
+    const extraTierBar = item.tierIndex > 0 ? 30 : 0;
+    let h = 54 + extraTierBar + Math.max(textH, iconBoxH + 10) + 34;
+    return { h, rows };
+  }
+
+  function drawCard(item, x, y, boxH, rows) {
+    const o = item.order;
+    const pad = 16;
+    ctx.save();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(x, y, cardW, boxH);
+    ctx.strokeStyle = '#333333';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([8, 6]);
+    ctx.strokeRect(x, y, cardW, boxH);
+    ctx.setLineDash([]);
+
+    // Header strip
+    ctx.fillStyle = '#F3F0EE';
+    ctx.fillRect(x + 2, y + 2, cardW - 4, 42);
+
+    // Order number badge
+    ctx.fillStyle = '#222222';
+    ctx.fillRect(x + pad, y + 7, 54, 28);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 20px Arial, sans-serif';
+    ctx.fillText('#' + item.orderNum, x + pad + 10, y + 28);
+
+    // Printable checkbox
+    ctx.strokeStyle = '#222222';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x + pad + 64, y + 10, 22, 22);
+
+    // Date & time right aligned
+    const dtTxt = `${formatDateRO(o.date)}${o.time ? ' • ' + o.time : ''}`;
+    ctx.fillStyle = '#111111';
+    ctx.font = 'bold 18px Arial, sans-serif';
+    const dtW = ctx.measureText(dtTxt).width;
+    ctx.fillText(dtTxt, x + cardW - pad - dtW, y + 28);
+
+    let bodyTopY = y + 52;
+    const tierBadge = getTierRoleLabel(item.tierIndex, item.totalTiers);
+    if (tierBadge) {
+      ctx.fillStyle = '#EAEAEA';
+      ctx.strokeStyle = '#111111';
+      ctx.lineWidth = 1.8;
+      ctx.fillRect(x + pad, bodyTopY, cardW - pad * 2, 26);
+      ctx.strokeRect(x + pad, bodyTopY, cardW - pad * 2, 26);
+      ctx.fillStyle = '#111111';
+      ctx.font = 'bold 17px Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(tierBadge, x + cardW / 2, bodyTopY + 19);
+      ctx.textAlign = 'left';
+      bodyTopY += 32;
+    }
+
+    // Cake shape diagram on top-right inside card
+    const iconBoxW = 114;
+    const iconBoxH = 122;
+    drawCakeOnCanvas(ctx, o.shape, o.tiers, x + cardW - pad - iconBoxW, bodyTopY, iconBoxW, iconBoxH, o.shapeDigit, item.tierIndex);
+
+    // Body rows
+    let ty = bodyTopY + 20;
+    rows.forEach(r => {
+      ctx.font = r.font;
+      ctx.fillStyle = r.color;
+      r.lines.forEach(ln => {
+        ctx.fillText(ln, x + pad, ty);
+        ty += r.gap;
+      });
+      ty += 4;
+    });
+
+    // Bottom scissor cut line inside card
+    const cutY = y + boxH - 22;
+    ctx.strokeStyle = '#222222';
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash([7, 5]);
+    ctx.beginPath();
+    ctx.moveTo(x + pad, cutY);
+    ctx.lineTo(x + cardW - pad, cutY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = '#222222';
+    ctx.font = 'bold 16px Arial, sans-serif';
+    const cutTxt = '✂  DECUPARE';
+    const cutW = ctx.measureText(cutTxt).width;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(x + (cardW - cutW) / 2 - 8, cutY - 10, cutW + 16, 18);
+    ctx.fillStyle = '#222222';
+    ctx.fillText(cutTxt, x + (cardW - cutW) / 2, cutY + 5);
+    ctx.restore();
+  }
+
+  newPage();
+  const maxY = H - M - 40;
+
+  const items = sel.labelItems;
+  for (let i = 0; i < items.length; i += 2) {
+    const m1 = measureCard(items[i]);
+    const hasSecond = (i + 1) < items.length;
+    const m2 = hasSecond ? measureCard(items[i + 1]) : { h: 0, rows: [] };
+    const rowH = Math.max(m1.h, m2.h);
+
+    if (curY + rowH > maxY) {
+      newPage();
+    }
+    drawCard(items[i], M, curY, rowH, m1.rows);
+    if (hasSecond) {
+      drawCard(items[i + 1], M + cardW + colGap, curY, rowH, m2.rows);
+    }
+    curY += rowH + 18;
+  }
+
+  // Footers with page numbers
+  const totalP = pages.length;
+  pages.forEach((cv, pIdx) => {
+    const c = cv.getContext('2d');
+    c.fillStyle = '#666666';
+    c.font = '18px Arial, sans-serif';
+    const foot = `Cofetăria Simona • Pagina ${pIdx + 1} / ${totalP}`;
+    const fw = c.measureText(foot).width;
+    c.fillText(foot, W - M - fw, H - 28);
+  });
+
+  // Convert canvases to JPEG byte arrays and build PDF
+  const jpegArrays = pages.map(cv => {
+    const dataUrl = cv.toDataURL('image/jpeg', 0.92);
+    const bin = atob(dataUrl.split(',')[1]);
+    const arr = new Uint8Array(bin.length);
+    for (let k = 0; k < bin.length; k++) arr[k] = bin.charCodeAt(k);
+    return arr;
+  });
+
+  const pdfBytes = buildMultiPagePdfFromJpegs(jpegArrays);
+  const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Fisa_Comenzi_Simona_A4_${sel.start}_la_${sel.end}.pdf`;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 400);
+  showToast(`PDF A4 generat (${totalP} ${totalP === 1 ? 'pagină' : 'pagini'})!`);
+}
+
+/* ================= FIREBASE REALTIME CLOUD SYNC (v6) ================= */
+const DEFAULT_FB_URL = 'https://comenzi-simona-default-rtdb.europe-west1.firebasedatabase.app';
+const SYNC_CFG_KEY = 'cofetaria_simona_sync_v1';
+const SYNC_QUEUE_KEY = 'cofetaria_simona_sync_queue_v1';
+
+let syncConfig = loadSyncConfig();
+let syncQueue = loadSyncQueue();
+let syncEventSource = null;
+let syncPollTimer = null;
+let syncReconnectTimer = null;
+let syncMapCache = {};
+let isSyncConnected = false;
+
+function loadSyncConfig() {
+  try {
+    const raw = localStorage.getItem(SYNC_CFG_KEY);
+    if (!raw) return { url: DEFAULT_FB_URL, code: '', enabled: false };
+    const cfg = JSON.parse(raw);
+    return {
+      url: (cfg.url || DEFAULT_FB_URL).trim().replace(/\/+$/, ''),
+      code: (cfg.code || '').trim(),
+      enabled: Boolean(cfg.enabled && cfg.url && cfg.code)
+    };
+  } catch (e) {
+    return { url: DEFAULT_FB_URL, code: '', enabled: false };
+  }
+}
+
+function saveSyncConfig() {
+  localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(syncConfig));
+}
+
+function loadSyncQueue() {
+  try {
+    const raw = localStorage.getItem(SYNC_QUEUE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveSyncQueue() {
+  localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(syncQueue));
+}
+
+function safeFbKey(id) {
+  return String(id || ('cmd_' + Date.now())).replace(/[.#$\[\]\/]/g, '_');
+}
+
+function getOrdersEndpoint(subPath) {
+  const base = syncConfig.url.replace(/\/+$/, '');
+  const room = encodeURIComponent(syncConfig.code);
+  const tail = subPath ? ('/' + encodeURIComponent(safeFbKey(subPath))) : '';
+  return `${base}/camere/${room}/orders${tail}.json`;
+}
+
+function setSyncUI(state, headerText, detailText) {
+  const dot = document.getElementById('header-sync-dot');
+  const hTxt = document.getElementById('header-sync-text');
+  const box = document.getElementById('sync-status-box');
+
+  if (dot) {
+    dot.className = 'sync-dot';
+    if (state === 'ok') dot.classList.add('online');
+    else if (state === 'syncing') dot.classList.add('syncing');
+    else if (state === 'err') dot.classList.add('error');
+  }
+  if (hTxt && headerText) hTxt.textContent = headerText;
+
+  if (box && detailText) {
+    box.className = 'sync-status-box';
+    if (state === 'ok') box.classList.add('ok');
+    else if (state === 'err') box.classList.add('err');
+    else if (state === 'syncing') box.classList.add('warn');
+    box.textContent = detailText;
+  }
+}
+
+function initSyncUI() {
+  const urlEl = document.getElementById('s-fb-url');
+  const codeEl = document.getElementById('s-fb-code');
+  if (urlEl) urlEl.value = syncConfig.url || DEFAULT_FB_URL;
+  if (codeEl) codeEl.value = syncConfig.code || '';
+
+  if (syncConfig.enabled) {
+    setSyncUI('syncing', 'Se sincronizează...', 'Conectare la baza de date Firebase...');
+    startCloudSync(false);
+  } else {
+    setSyncUI('off', 'Local (apasă pt. Sync)', 'Neconectat. Introdu codul tău secret din Firebase → Rules și apasă „Conectează & Sincronizează”.');
+  }
+}
+
+function applyCloudMapToOrders(cloudMap) {
+  syncMapCache = (cloudMap && typeof cloudMap === 'object') ? cloudMap : {};
+  const list = [];
+  Object.keys(syncMapCache).forEach(k => {
+    const item = syncMapCache[k];
+    if (item && typeof item === 'object' && item.client) {
+      if (!item.id) item.id = k;
+      list.push(item);
+    }
+  });
+  orders = list;
+  persistOrders();
+  renderCalendarView();
+  renderOrdersList();
+  renderSettingsStats();
+}
+
+function nowTimeHHMM() {
+  const n = new Date();
+  return String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0');
+}
+
+async function flushSyncQueue() {
+  if (!syncConfig.enabled || !syncQueue.length) return;
+  const remaining = [];
+  for (let i = 0; i < syncQueue.length; i++) {
+    const job = syncQueue[i];
+    try {
+      let resp;
+      if (job.op === 'put') {
+        resp = await fetch(getOrdersEndpoint(job.id), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(job.data)
+        });
+      } else if (job.op === 'delete') {
+        resp = await fetch(getOrdersEndpoint(job.id), { method: 'DELETE' });
+      } else if (job.op === 'replaceAll') {
+        resp = await fetch(getOrdersEndpoint(''), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(job.data)
+        });
+      } else if (job.op === 'clearAll') {
+        resp = await fetch(getOrdersEndpoint(''), { method: 'DELETE' });
+      }
+      if (!resp || !resp.ok) {
+        remaining.push(job);
+      }
+    } catch (e) {
+      remaining.push(job);
+    }
+  }
+  syncQueue = remaining;
+  saveSyncQueue();
+}
+
+function queueSyncJob(job) {
+  // Collapse redundant jobs on same order id
+  if (job.id) {
+    syncQueue = syncQueue.filter(q => q.id !== job.id);
+  } else if (job.op === 'replaceAll' || job.op === 'clearAll') {
+    syncQueue = [];
+  }
+  syncQueue.push(job);
+  saveSyncQueue();
+}
+
+async function cloudUpsertOrder(orderObj) {
+  if (!syncConfig.enabled || !orderObj || !orderObj.id) return;
+  const key = safeFbKey(orderObj.id);
+  orderObj.id = key;
+  syncMapCache[key] = orderObj;
+  try {
+    const resp = await fetch(getOrdersEndpoint(key), {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(orderObj)
+    });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    setSyncUI('ok', 'Sincronizat live', `Sincronizat cu succes la ${nowTimeHHMM()} (cod: ${syncConfig.code}).`);
+  } catch (e) {
+    queueSyncJob({ op: 'put', id: key, data: orderObj });
+    setSyncUI('syncing', 'Salvat local (offline)', 'Comanda este salvată pe telefon și se va trimite automat în cloud când revine internetul.');
+  }
+}
+
+async function cloudDeleteOrder(id) {
+  if (!syncConfig.enabled || !id) return;
+  const key = safeFbKey(id);
+  delete syncMapCache[key];
+  try {
+    const resp = await fetch(getOrdersEndpoint(key), { method: 'DELETE' });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    setSyncUI('ok', 'Sincronizat live', `Sincronizat cu succes la ${nowTimeHHMM()} (cod: ${syncConfig.code}).`);
+  } catch (e) {
+    queueSyncJob({ op: 'delete', id: key });
+    setSyncUI('syncing', 'Salvat local (offline)', 'Ștergerea se va sincroniza automat când revine internetul.');
+  }
+}
+
+async function cloudReplaceAllOrders(list) {
+  if (!syncConfig.enabled) return;
+  const map = {};
+  (list || []).forEach(o => {
+    const k = safeFbKey(o.id);
+    o.id = k;
+    map[k] = o;
+  });
+  syncMapCache = map;
+  try {
+    const resp = await fetch(getOrdersEndpoint(''), {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(map)
+    });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    setSyncUI('ok', 'Sincronizat live', `Toate comenzile au fost sincronizate în cloud la ${nowTimeHHMM()}.`);
+  } catch (e) {
+    queueSyncJob({ op: 'replaceAll', data: map });
+    setSyncUI('syncing', 'În așteptare (offline)', 'Se va trimite în cloud imediat ce revine internetul.');
+  }
+}
+
+async function cloudClearAllOrders() {
+  if (!syncConfig.enabled) return;
+  syncMapCache = {};
+  try {
+    const resp = await fetch(getOrdersEndpoint(''), { method: 'DELETE' });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    setSyncUI('ok', 'Sincronizat live', `Comenzile au fost șterse și din cloud la ${nowTimeHHMM()}.`);
+  } catch (e) {
+    queueSyncJob({ op: 'clearAll' });
+  }
+}
+
+async function fetchCloudOrders(mergeLocalFirst) {
+  if (!syncConfig.enabled) return false;
+  await flushSyncQueue();
+
+  const resp = await fetch(getOrdersEndpoint(''), { cache: 'no-store' });
+  if (resp.status === 401 || resp.status === 403) {
+    setSyncUI(
+      'err',
+      'Eroare acces Firebase',
+      'Acces respins (401/403)! Verifică în Firebase → Realtime Database → Rules dacă ai publicat regula cu exact același Cod Secret.'
+    );
+    return false;
+  }
+  if (!resp.ok) {
+    throw new Error('HTTP ' + resp.status);
+  }
+
+  const data = await resp.json();
+  const cloudMap = (data && typeof data === 'object' && !Array.isArray(data)) ? data : {};
+
+  // On initial manual connect, merge any existing local orders into cloud so nothing is lost
+  if (mergeLocalFirst && orders.length > 0) {
+    const toUpload = {};
+    let uploadCount = 0;
+    orders.forEach(o => {
+      const k = safeFbKey(o.id);
+      o.id = k;
+      if (!cloudMap[k]) {
+        cloudMap[k] = o;
+        toUpload[k] = o;
+        uploadCount++;
+      }
+    });
+    if (uploadCount > 0) {
+      const patchResp = await fetch(getOrdersEndpoint(''), {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(toUpload)
+      });
+      if (!patchResp.ok) throw new Error('Upload HTTP ' + patchResp.status);
+    }
+  }
+
+  applyCloudMapToOrders(cloudMap);
+  isSyncConnected = true;
+  setSyncUI('ok', 'Sincronizat live', `Conectat! ${orders.length} comenzi sincronizate (ultima verificare: ${nowTimeHHMM()}).`);
+  return true;
+}
+
+function stopCloudStream() {
+  if (syncEventSource) {
+    try { syncEventSource.close(); } catch (e) {}
+    syncEventSource = null;
+  }
+  clearInterval(syncPollTimer);
+  clearTimeout(syncReconnectTimer);
+  syncPollTimer = null;
+  syncReconnectTimer = null;
+  isSyncConnected = false;
+}
+
+function startRealtimeStream() {
+  stopCloudStream();
+  if (!syncConfig.enabled) return;
+
+  const url = getOrdersEndpoint('');
+  if (typeof EventSource !== 'undefined') {
+    try {
+      syncEventSource = new EventSource(url);
+
+      syncEventSource.addEventListener('put', function(ev) {
+        try {
+          const msg = JSON.parse(ev.data);
+          if (!msg) return;
+          if (msg.path === '/') {
+            const nextMap = (msg.data && typeof msg.data === 'object' && !Array.isArray(msg.data)) ? msg.data : {};
+            applyCloudMapToOrders(nextMap);
+          } else {
+            const parts = msg.path.split('/').filter(Boolean);
+            if (parts.length === 1) {
+              const key = parts[0];
+              if (msg.data === null) delete syncMapCache[key];
+              else syncMapCache[key] = msg.data;
+              applyCloudMapToOrders(syncMapCache);
+            } else if (parts.length === 2 && syncMapCache[parts[0]]) {
+              syncMapCache[parts[0]][parts[1]] = msg.data;
+              applyCloudMapToOrders(syncMapCache);
+            }
+          }
+          isSyncConnected = true;
+          setSyncUI('ok', 'Sincronizat live', `Conectat în timp real! ${orders.length} comenzi (${nowTimeHHMM()}).`);
+        } catch (err) {}
+      });
+
+      syncEventSource.addEventListener('patch', function(ev) {
+        try {
+          const msg = JSON.parse(ev.data);
+          if (!msg || !msg.data || typeof msg.data !== 'object') return;
+          if (msg.path === '/') {
+            Object.keys(msg.data).forEach(k => {
+              if (msg.data[k] === null) delete syncMapCache[k];
+              else syncMapCache[k] = msg.data[k];
+            });
+            applyCloudMapToOrders(syncMapCache);
+          } else {
+            const parts = msg.path.split('/').filter(Boolean);
+            if (parts.length === 1) {
+              syncMapCache[parts[0]] = Object.assign({}, syncMapCache[parts[0]] || {}, msg.data);
+              applyCloudMapToOrders(syncMapCache);
+            }
+          }
+          setSyncUI('ok', 'Sincronizat live', `Actualizat în timp real (${nowTimeHHMM()}).`);
+        } catch (err) {}
+      });
+
+      syncEventSource.addEventListener('auth_revoked', function() {
+        stopCloudStream();
+        setSyncUI('err', 'Acces expirat', 'Regula Firebase a expirat sau a fost modificată. Verifică fila Rules.');
+      });
+
+      syncEventSource.onerror = function() {
+        isSyncConnected = false;
+        if (!navigator.onLine) {
+          setSyncUI('syncing', 'Offline (local)', 'Fără internet — lucrezi offline, sincronizarea revine automat când te reconectezi.');
+        }
+      };
+    } catch (e) {
+      syncEventSource = null;
+    }
+  }
+
+  // Lightweight fallback sync every 15s when page is visible (covers strict mobile WebViews if SSE drops)
+  syncPollTimer = setInterval(function() {
+    if (!syncConfig.enabled || document.hidden || !navigator.onLine) return;
+    if (!syncEventSource || syncEventSource.readyState !== 1) {
+      fetchCloudOrders(false).catch(() => {});
+    } else if (syncQueue.length > 0) {
+      flushSyncQueue().catch(() => {});
+    }
+  }, 15000);
+}
+
+async function startCloudSync(mergeLocalFirst) {
+  if (!syncConfig.enabled) return;
+  try {
+    const ok = await fetchCloudOrders(mergeLocalFirst);
+    if (ok) {
+      startRealtimeStream();
+    }
+  } catch (e) {
+    setSyncUI('syncing', 'Offline (reîncerc...)', 'Nu s-a putut contacta serverul Firebase (verifică internetul sau linkul). Datele locale rămân disponibile.');
+    syncReconnectTimer = setTimeout(() => startCloudSync(false), 12000);
+  }
+}
+
+async function connectCloudSync() {
+  const rawUrl = (document.getElementById('s-fb-url').value || '').trim().replace(/\/+$/, '');
+  const rawCode = (document.getElementById('s-fb-code').value || '').trim();
+
+  if (!rawUrl || !/^https:\/\/.+\.firebaseio\.com$|^https:\/\/.+\.firebasedatabase\.app$/i.test(rawUrl)) {
+    showToast('Linkul Firebase nu pare valid!');
+    return;
+  }
+  if (!rawCode || rawCode.length < 4 || /\s|[.#$\[\]\/]/.test(rawCode)) {
+    showToast('Codul secret trebuie să aibă minim 4 caractere, fără spații!');
+    return;
+  }
+
+  syncConfig = { url: rawUrl, code: rawCode, enabled: true };
+  saveSyncConfig();
+  setSyncUI('syncing', 'Se conectează...', 'Se verifică conexiunea cu Firebase...');
+
+  try {
+    const ok = await fetchCloudOrders(true);
+    if (ok) {
+      startRealtimeStream();
+      showToast('Sincronizare activată cu succes!');
+    }
+  } catch (e) {
+    setSyncUI('err', 'Eroare conectare', 'Nu am putut accesa Firebase. Verifică internetul, linkul și regula din Firebase → Rules.');
+    showToast('Eroare la conectare!');
+  }
+}
+
+async function manualCloudSync() {
+  if (!syncConfig.enabled) {
+    showToast('Apasă mai întâi „Conectează & Sincronizează”!');
+    return;
+  }
+  setSyncUI('syncing', 'Se sincronizează...', 'Se actualizează comenzile din Firebase...');
+  try {
+    const ok = await fetchCloudOrders(false);
+    if (ok) {
+      if (!syncEventSource || syncEventSource.readyState !== 1) startRealtimeStream();
+      showToast('Comenzile sunt la zi!');
+    }
+  } catch (e) {
+    setSyncUI('err', 'Fără conexiune', 'Nu s-a putut sincroniza acum. Verifică conexiunea la internet.');
+    showToast('Sincronizarea a eșuat (offline).');
+  }
+}
+
+function disconnectCloudSync() {
+  if (!syncConfig.enabled) {
+    showToast('Sincronizarea este deja oprită.');
+    return;
+  }
+  if (!confirm('Deconectezi acest dispozitiv de la sincronizarea cloud? Comenzile deja salvate rămân pe telefon.')) return;
+  stopCloudStream();
+  syncConfig.enabled = false;
+  saveSyncConfig();
+  setSyncUI('off', 'Local (fără sincronizare)', 'Deconectat. Aplicația salvează acum doar local pe acest dispozitiv.');
+  showToast('Sincronizare dezactivată.');
+}
+
+window.addEventListener('online', function() {
+  if (syncConfig.enabled) {
+    setSyncUI('syncing', 'Reconectare...', 'Internetul a revenit — se sincronizează comenzile...');
+    startCloudSync(false);
+  }
+});
+
+document.addEventListener('visibilitychange', function() {
+  if (!document.hidden && syncConfig.enabled && navigator.onLine) {
+    fetchCloudOrders(false).then(ok => {
+      if (ok && (!syncEventSource || syncEventSource.readyState !== 1)) {
+        startRealtimeStream();
+      }
+    }).catch(() => {});
+  }
+});
+
+/* Init */
+initCreamChips();
+renderCalendarView();
+initSyncUI();
+</script>
+</body>
+</html>
