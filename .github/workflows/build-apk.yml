@@ -1,0 +1,54 @@
+name: Construieste APK Comenzi Simona
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descarca fisierele proiectului
+        uses: actions/checkout@v4
+
+      - name: Configureaza Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Configureaza Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Instaleaza Capacitor
+        run: npm install
+
+      - name: Genereaza proiectul Android
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Aplica iconita si suportul nativ de printare A4
+        run: |
+          python3 -m venv /tmp/iconenv
+          /tmp/iconenv/bin/pip install --quiet pillow
+          /tmp/iconenv/bin/python3 scripts/apply_android_patches.py
+
+      - name: Compileaza fisierul APK
+        run: |
+          yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Pregateste fisierul final
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Comenzi-Simona.apk
+
+      - name: Incarca APK pentru descarcare
+        uses: actions/upload-artifact@v4
+        with:
+          name: Comenzi-Simona-APK
+          path: Comenzi-Simona.apk
